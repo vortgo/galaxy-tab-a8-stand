@@ -1,0 +1,1 @@
+# galaxy-tab-a8-stand
