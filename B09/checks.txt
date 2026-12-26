@@ -1,0 +1,2 @@
+315 poses 0 conflicts
+Blocked reverse travel with pawl engaged

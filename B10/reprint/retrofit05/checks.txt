@@ -1,0 +1,18 @@
+Side guide, pin, keeper seated | checking
+Side insertion clear at 81 samples
+Cotter clear of bracket, 65 samples. Spring compression inside pin not simulated.
+Pair 05G
+Spring, shaft and upper rail installation pass
+Rigid latch obstructs unwanted travel at 1.8 and 16.2, free at 0 and 18
+Approximate flexion 71 poses at each detent, released stroke 181 poses clear
+Clear of other holder parts, levers and tablet envelope over 101 samples
+Pair B5+C5
+Spring, shaft and upper rail installation pass
+Rigid latch obstructs unwanted travel at 1.8 and 16.2, free at 0 and 18
+Approximate flexion 71 poses at each detent, released stroke 181 poses clear
+Clear of other holder parts, levers and tablet envelope over 101 samples
+Nominal geometry only. Play, strength, wear, print errors and the actual release force are not covered.
+25R_Stop volume ml 1.434 extents [13.85 12.6  21.1 ]
+35R_Pin volume ml 0.354 extents [ 6.86  6.86 20.9 ]
+26B5_Upper volume ml 36.302 extents [217.335 217.335  18.35 ]
+34C5_Latch volume ml 1.75 extents [22.15 50.95 18.35]

@@ -1,0 +1,32 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Стойка B10 · Проверка комплекта</title>
+<style>
+*{box-sizing:border-box}body{max-width:1220px;margin:auto;padding:16px;background:#f2f5f6;color:#172f39;font:16px/1.45 system-ui,sans-serif}
+h1{font-size:clamp(23px,3vw,34px);line-height:1.15;letter-spacing:-.7px;margin:12px 0}
+p{margin:8px 0;max-width:880px}nav,button,output{font-weight:650;font-size:14px}nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#f2f5f6;padding:12px 0;position:sticky;top:0;z-index:2;border-bottom:1px solid #cdd8dd}
+a,output{color:#006768}button{background:white;border:1px solid #b5c6cf;border-radius:8px;padding:8px 12px;color:#213e47;cursor:pointer}button[aria-pressed=true]{color:white;background:#166867}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,44%),1fr));gap:10px;margin-top:12px}
+label{border-radius:11px;background:white;padding:10px;display:flex;flex-direction:column;border:2px solid white;cursor:pointer;font-size:14px;line-height:1.24;position:relative}
+label:has(:checked){border-color:#0f8275}label:has(:checked) strong{color:#037769}label:hover{box-shadow:0 2px 6px #143f511c}label[hidden]{display:none}
+strong{font-size:16px}input{width:20px;height:20px;position:absolute;right:9px;top:7px;accent-color:#0f8275;cursor:pointer}img{width:100%;margin:8px 0}small{margin-top:auto;padding-top:7px;color:#47616b;font-size:12px}
+@media print{body{padding:0}nav{position:static}a,button{display:none}label{break-inside:avoid}main{grid-template-columns:repeat(6,1fr);gap:3px}}
+</style>
+<h1>Стойка B10 · Проверка комплекта</h1>
+<p>Отмечай детали, которые нашёл. Всего 36 основных и дополнительный упор 25L. Под каждой моделью указаны наибольший габарит, набор и головка. Масштаб у деталей разный.</p>
+<p><b>Проверь три одинаковые чеки длиной 13,38 мм.</b> Одна для основания (G или №04), две для крышки (№08 и 10). Шестерня K из первой пробы подходит на место №13.</p>
+<nav><output></output><button aria-pressed="false">Только неотмеченные</button><a href="Assembly.html">Сборка в 3D</a><a href="printed.csv">Ведомость</a></nav>
+<main><!--parts--></main>
+<script>
+const boxes=[...document.querySelectorAll('input')],btn=document.querySelector('button'),store='B10-kit-20261225';
+let remaining=false;
+try{const saved=JSON.parse(localStorage.getItem(store)||'[]');for(const box of boxes)box.checked=saved.includes(box.value)}catch(e){}
+function update(){
+const ids=boxes.filter(b=>b.checked).map(b=>b.value);
+document.querySelector('output').textContent='На месте '+ids.filter(id=>id!='25L').length+' из 36'+(ids.includes('25L')?' + упор 25L':'');
+for(const box of boxes)box.parentNode.hidden=remaining&&box.checked;
+try{localStorage.setItem(store,JSON.stringify(ids))}catch(e){}
+}
+btn.onclick=()=>{remaining=!remaining;btn.setAttribute('aria-pressed',String(remaining));update()};
+document.onchange=update;update();
+</script></html>

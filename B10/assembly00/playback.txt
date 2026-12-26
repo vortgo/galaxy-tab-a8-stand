@@ -1,0 +1,2 @@
+Auto playback reaches the last frame
+Canvas rendering without GPU OK

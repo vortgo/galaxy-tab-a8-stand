@@ -1,0 +1,1 @@
+{"from": "system", "name": "B10 Volume Test", "type": "machine", "printer_settings_id": "B10 Volume Test", "printable_area": ["0x0", "256x0", "256x256", "0x256"], "printable_height": "256", "nozzle_diameter": ["0.4"], "layer_change_gcode": "G92 E0"}

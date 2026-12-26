@@ -1,0 +1,3 @@
+Desktop navigation, play/pause, slider, camera, keyboard, progress and reload OK
+390 px, 44 steps, controls visible, before/mid/after renders OK
+1280 px, 44 steps, controls visible, before/mid/after renders OK

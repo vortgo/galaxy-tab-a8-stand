@@ -1,0 +1,44 @@
+{
+  "B06": {
+    "0": {
+      "horizontal": 96.45,
+      "part": "upper_bridge"
+    },
+    "10": {
+      "horizontal": 95.87,
+      "part": "upper_bridge"
+    },
+    "30": {
+      "horizontal": 91.36,
+      "part": "upper_bridge"
+    },
+    "carrier_cm3": 176.6,
+    "mechanism_cm3": 292.89,
+    "wheel_gap_mm": 15.123,
+    "reducer_span_x_mm": 89.5,
+    "right_of_center_mm": 50.0,
+    "top_rel_pivot_mm": 39.5,
+    "bottom_rel_pivot_mm": -61.71
+  },
+  "B07": {
+    "0": {
+      "horizontal": 83.54,
+      "part": "slide"
+    },
+    "10": {
+      "horizontal": 82.96,
+      "part": "slide"
+    },
+    "30": {
+      "horizontal": 78.45,
+      "part": "slide"
+    },
+    "carrier_cm3": 179.05,
+    "mechanism_cm3": 285.98,
+    "wheel_gap_mm": 30.837,
+    "reducer_span_x_mm": 85.5,
+    "right_of_center_mm": 46.0,
+    "top_rel_pivot_mm": 39.5,
+    "bottom_rel_pivot_mm": -60.32
+  }
+}

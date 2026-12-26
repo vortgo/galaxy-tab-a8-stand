@@ -1,0 +1,56 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Примерка K и L6 · B10</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#f7f9fa;color:#152e3e;font:16px/1.45 system-ui,sans-serif}
+header,footer{padding:18px 4vw;background:#fff}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small{font-size:11px;letter-spacing:1.75px;font-weight:720;color:#52666e}h1{font-size:clamp(19px,2.4vw,27px);margin:2px 0 0;letter-spacing:-.7px;line-height:1.2}
+button{color:#233b46;cursor:pointer;border:none;background:#e8eff2;font:600 14px system-ui;border-radius:8px;padding:10px 15px;white-space:nowrap}button:hover{background:#dce7ea}button.on{color:white;background:#1a3745}
+main{flex:1;min-height:0;position:relative;background:radial-gradient(ellipse,#fff,#e3ebee)}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+.labels{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:16px 4vw 0;background:#e3ebee}.labels div{padding-left:12px;border-left:5px solid #d55d19}.labels div+div{border-color:#087680}.labels b{display:block;font-size:19px}
+p{margin:10px 0 0;font-size:14px;color:#405967}input{flex:1;accent-color:#147982;cursor:pointer}.row{font-weight:620;font-size:14px}
+@media(max-width:740px){body{font-size:13px}header,footer{padding:12px 4vw}button{font-size:12px;padding:8px 9px}nav{gap:5px}.labels b{font-size:15px}.labels{gap:8px}.labels div{padding-left:7px}.row,p{font-size:12px}.row{gap:6px}}
+</style>
+<header><div><small>B10　/　ВАЛ ВЫСОТЫ №14</small><h1>Примерка перед печатью вала</h1></div>
+<nav><button class="on">Раздельно</button><button>Вставить</button><button>С торца</button></nav></header>
+<div class="labels"><div><b style="color:#a04414">L6 · Пробник вала</b>03G　·　Длина 36 мм　·　Между гранями 7,50 мм</div><div><b style="color:#066471">K · Шестерня №13</b>00　·　20 зубьев　·　Квадратное отверстие 7,82 мм</div></div>
+<main><canvas></canvas></main>
+<footer><div class="row"><label for="slider">Раздельно</label><input id="slider" type="range" min="0" max="100" value="0" aria-label="Вставить пробник в шестерню"><span>В сборе</span></div>
+<p><b>Совмести плоские грани и вставь L6 рукой без усилия.</b> Старый пробник L той же длины, но тоньше — 7,30 мм.<br>Цвета условные. На пластине 03G пробник L6 стоял крайним справа в дальнем ряду.</p></footer>
+<script>/*three*/</script><script>/*controls*/</script><script>
+const T=THREE,canvas=document.querySelector('canvas'),box=canvas.parentElement,scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.1,1500)
+const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
+renderer.setPixelRatio(Math.min(2,window.devicePixelRatio));camera.up.set(0,0,1)
+const orbit=new T.OrbitControls(camera,canvas)
+orbit.minZoom=.42;orbit.maxZoom=16
+function part(data,color){
+ const v=new Int16Array(Uint8Array.from(atob(data),c=>c.charCodeAt(0)).buffer)
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(Float32Array.from(v,x=>x/1000),3));g.computeVertexNormals()
+ const mesh=new T.Mesh(g,new T.MeshPhongMaterial({color,specular:0x151515,shininess:15}))
+ mesh.rotation.y=Math.PI/2
+ mesh.add(new T.LineSegments(new T.EdgesGeometry(g,28),new T.LineBasicMaterial({color:0x132937,transparent:true,opacity:.38})))
+ scene.add(mesh);return mesh
+}
+const gear=part('/*K*/',0x127c89),sample=part('/*L6*/',0xf37727)
+const arrow=new T.ArrowHelper(new T.Vector3(1,0,0),new T.Vector3(-26,0,0),10,0x1b4052,3.8,2.35)
+scene.add(arrow,camera,new T.AmbientLight(0xffffff,.5))
+for(let [x,y,z,k] of [[-3,5,4,.86],[4,-1,2,.37],[1,2,-4,.18]]){
+ const light=new T.DirectionalLight(0xffffff,k);light.position.set(x,y,z);camera.add(light,light.target)
+}
+const buttons=[...document.querySelectorAll('button')],slider=document.getElementById('slider')
+let mode=0
+function draw(){renderer.render(scene,camera)}
+function show(){
+ const w=box.clientWidth,h=box.clientHeight,s=Number(slider.value)/100,front=mode===2
+ renderer.setSize(w,h,false);sample.position.x=-47*(1-s);arrow.visible=s<.055&&!front
+ const target=new T.Vector3(-21*(1-s),0,0)
+ camera.position.copy(target).addScaledVector(new T.Vector3(...(front?[-1,0,0]:[-.68,-1,.51])).normalize(),300)
+ orbit.target.copy(target);camera.zoom=1;orbit.update()
+ const scale=front?Math.max(34/w,34/h):Math.max((91-39*s)/w,(39-3*s)/h)
+ camera.left=-w*scale/2;camera.right=w*scale/2;camera.bottom=-h*scale/2;camera.top=h*scale/2
+ camera.updateProjectionMatrix();buttons.forEach((b,i)=>b.classList.toggle('on',mode===i));draw()
+}
+buttons.forEach((b,i)=>b.onclick=()=>{mode=i;slider.value=i?100:0;show()})
+slider.oninput=()=>{mode=slider.value==0?0:slider.value==100?1:-1;show()}
+orbit.addEventListener('change',draw);window.onresize=show;show();window.ready=true
+</script></html>

@@ -1,0 +1,391 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B08 · Две направляющие для Tab A8</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#282d2e;background:#f9f8f5;font:15px/1.4 system-ui,sans-serif}
+main{min-height:100dvh;display:grid;grid-template-columns: minmax(0,1fr) clamp(340px,31vw,420px)}
+article{position:relative;min-height:580px;overflow:hidden;background:radial-gradient(ellipse at 45% 36%,#fff 0%,#ebeae5 70%,#dfdfd8)}
+canvas{height:100%;width:100%;position:absolute;inset:0;cursor:grab;touch-action:none}canvas:active,.dial:active{cursor:grabbing}
+header,footer,.stageButtons{position:absolute;left:5%;right:5%;display:flex;align-items:center;gap:14px}
+header{top:4%;pointer-events:none;color:#474b4c;font-weight:650;font-size:13px;letter-spacing:.08em}header b{font-size:21px;color:#262d2f}
+header i{height:6px;width:6px;background:#d55a20;border-radius:20px}footer{font-size:13px;text-align:center;justify-content:center;bottom:2.5%;color:#606260;pointer-events:none}
+.stageButtons{bottom:7.4%;justify-content:center}aside{padding:clamp(22px,3vw,40px);background:#fcfbf8;border-left:1px solid #d6d5d1;display:flex;flex-direction:column;justify-content:center;gap:22px}
+h1{font-size:27px;line-height:1.2;letter-spacing:-.9px;margin:6px 0 9px}small,.note{color:#626669;font-size:13px}p{margin:0}
+.start{font-size:11px;font-weight:750;letter-spacing:.12em;color:#ae4818}
+nav{display:flex;gap:4px}button{border:none;background:#ecebe6;border-radius:8px;font:inherit;cursor:pointer;font-size:14px;font-weight:530;flex:1;padding:11px 8px;color:inherit}
+button:hover{background:#e2ded6}button.on{color:white;background:#2c3336}
+.stageButtons nav{background:#ffffffbd;padding:5px;border:1px solid #2222;border-radius:13px;box-shadow:0 6px 16px #2f25140b}
+.stageButtons button{flex:none;padding:9px 16px}button:not(.on).camera{background:transparent}button:not(.on).camera:hover{background:#0001}
+label{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:14px}input{accent-color:#c3531b}
+.adjust{display:grid;grid-template-columns:84px 1fr;gap:20px;align-items:center}
+.controls{display:grid;gap:22px;border-top:1px solid #dddcd6;border-bottom:1px solid #dddcd6;padding:22px 0}
+.spin{height:83px;width:83px;background:repeating-conic-gradient(#4c5051 0deg 1.1deg,transparent 1.1deg 15deg);border-radius:100%;display:grid;place-items:center}
+.dial{width:72px;height:72px;position:relative;cursor:grab;touch-action:none;border-radius:100%;box-shadow:0 3px 7px #30210f40,inset 0 0 0 2px #e97b34;
+background:repeating-conic-gradient(#f87f39 0deg 5deg,#c6521d 6deg 9deg);border:1px solid #a34a24}
+.dial::after{content:'';position:absolute;inset:8px;background:linear-gradient(145deg,#42474a,#202529);border-radius:100%;border:1px solid #292d30}
+.mark{z-index:2;position:absolute;inset:0}.mark:after,.mark:before{content:'';position:absolute;top:11px;left:calc(50% - 1.6px);width:3.2px;height:14px;background:#ff8c43;border-radius:3px}
+.mark:before{top:calc(50% - 4px);left:calc(50% - 4px);width:8px;height:8px;background:#787f80;border-radius:100%}
+.row{display:flex;align-items:baseline;justify-content:space-between;font-size:15px;font-weight:570;gap:7px}
+output{font-size:21px;letter-spacing:-.5px;font-weight:660;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin:12px 0 4px;cursor:pointer;height:10px}
+span.ends{font-size:12px;display:flex;justify-content:space-between;color:#646767}
+#info{font-size:13px;line-height:1.5;color:#5e6364;min-height:60px}.caption{font-size:13px;line-height:1.55}
+section strong{font-size:14px;display:block;margin-bottom:9px}
+#demo{background:#2b3336;color:#fff;flex:2}#demo:hover{background:#454b4d}
+#demo:before{content:'▶';font-size:12px;color:#ff914d;margin-right:8px}#demo.running:before{content:'Ⅱ'}
+button:focus-visible,.dial:focus-visible{outline:2px solid #d05b29;outline-offset:3px}
+@media(min-width:781px) and (max-height:810px){aside{gap:15px;padding:24px}.controls{gap:16px;padding:16px 0}h1{font-size:24px}}
+@media(max-width:780px){main{grid-template-columns:1fr}article{min-height:max(52dvh,385px)}aside{border-left:none;padding:22px;gap:14px}h1{font-size:22px}header b{font-size:17px}header{font-size:11px}footer{display:none}.stageButtons{bottom:3.5%}.stageButtons button{padding:8px 10px;font-size:12px}.controls{gap:14px;padding:14px 0}.spin{width:72px;height:72px}.dial{width:67px;height:67px}.adjust{grid-template-columns:72px 1fr;gap:16px}}
+
+article.detail header,article.detail footer{background:#fcfbf8e6;right:auto;border-radius:9px;padding:5px 12px}
+article.detail footer{left:50%;transform:translateX(-50%);white-space:nowrap;bottom:1.5%}
+#info{min-height:80px;text-wrap:pretty}
+@media(min-width:781px) and (max-height:730px){aside{gap:12px;padding:18px 22px}.controls{padding:10px 0;gap:11px}.spin{width:74px;height:74px}.dial{width:66px;height:66px}#info{min-height:72px}}
+
+#lean {margin:14px 0 16px}
+#lean button{font-weight:640;font-size:16px}
+#travel{font-size:13px;margin-top:12px;min-height:37px;color:#53585a}
+#mountVal{font-size:19px}
+#info{min-height:58px}
+aside{padding:26px 28px;gap:16px}
+.controls{gap:15px;padding:15px 0}
+h1{font-size:26px}
+@media(min-width:781px) and (max-height:900px){
+ aside{gap:12px;padding:20px 26px}.controls{gap:13px;padding:13px 0}
+ #lean{margin:10px 0}#travel{margin-top:9px}
+ .spin{width:70px;height:70px}.dial{width:64px;height:64px}
+ .adjust{grid-template-columns:70px 1fr;gap:16px}
+ h1{font-size:24px}button{padding:9px 5px}
+}
+@media(min-width:781px){article{height:100dvh;position:sticky;top:0}}
+@media(max-width:780px){aside{gap:14px;padding:20px 24px}#lean{margin-top:9px}#travel{min-height:0}}
+
+#plates{margin:12px 0}#dims{font-size:14px;line-height:1.55;min-height:44px}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}
+#stats div{padding:10px 12px;background:#eeefea;border-radius:9px}
+#stats span{display:block;font-size:12px;font-weight:500;color:#505456}
+#stats output{font-size:22px;font-weight:650;letter-spacing:-.4px}
+aside{padding:22px 26px;gap:12px}.controls{gap:11px;padding:12px 0}#info{min-height:50px}
+.stageButtons{left:1%;right:1%}.stageButtons button{padding:9px 13px}
+@media(max-width:980px){.stageButtons button{font-size:12px;padding:8px}.stageButtons nav{flex-wrap:wrap;justify-content:center}footer{display:none}.stageButtons{bottom:3.5%}}
+@media(max-width:520px){.stageButtons nav{gap:0}.stageButtons button{padding:8px 6px;font-size:11px}aside{padding:18px}}
+
+#explore {display:none;padding:17px 0;border-block:1px solid #dddcd6}
+#look{margin:16px 0 12px}#look button{font-size:13px}
+#method{font-size:14px;line-height:1.5}
+@media(min-width:781px) and (max-height:900px){
+  .explode aside{padding:16px 22px;gap:10px}
+  .explode #explore{padding:12px 0}
+  .explode #look{margin:12px 0 8px}
+  .explode #stats{margin:9px 0}
+  .explode #info{min-height:0}
+}
+.explode #explore{display:block;border-bottom:0;padding-bottom:0}.explode .controls{border-top:0}.explode .controls .adjust:nth-child(2),.explode aside>section:has(#mode),.explode aside>label{display:none}
+#view button:last-child:not(.on){color:#a4491b;background:#ffded08c}
+.stageButtons button{padding-inline:11px}
+#view{flex-wrap:wrap;justify-content:center}
+aside{justify-content:safe center}
+@media(min-width:781px) and (max-width:1060px){#view button{padding:7px 8px;font-size:12px}.stageButtons{bottom:4%}footer{display:none}}
+@media(max-width:620px){.stageButtons button{padding:7px 8px}article{min-height:max(51dvh,365px)}}
+
+.onlyframe .controls,.explode .controls{display:none}
+.onlyframe #info{min-height:0}
+#frameNav {display:none}
+.onlyframe #frameNav{display:flex;gap:6px;border-block:1px solid #deddd9;padding:16px 0}
+#frameNav button{font-size:13px}
+#view button{padding:10px 12px}
+#plates button{font-size:13px}
+#stats output{font-size:22px}
+.explode #explore{border-bottom:1px solid #deddd9;padding-bottom:14px}
+#dims{min-height:62px}
+#info{font-size:14px;line-height:1.55}
+.explode #method{min-height:67px}
+#view button:nth-child(6):not(.on){color:#a4491b;background:#ffded08c}
+@media(max-width:1020px){#view button{padding:7px 8px;font-size:12px}}
+@media(max-width:520px){#view button{padding:7px 6px;font-size:11px}}
+</style>
+<main><article><canvas></canvas><header><b id="version">B08</b><i></i> GALAXY TAB A8</header>
+<div class="stageButtons"><nav id="view"><button class="camera">Сзади</button><button class="camera">Спереди</button><button class="camera">Шестерни</button><button class="camera">Наклон</button><button class="camera on">Рамка</button><button class="camera">Снятие</button></nav></div>
+<footer id="msg">Подготовка модели…</footer></article>
+<aside>
+<section><div class="start">SM-X205　/　СТОЙКА 8° НАЗАД</div><h1>Рамка и наклон</h1>
+<nav id="plates"><button>B07 · крестовина</button><button class="on">B08 · рейки</button></nav>
+<p id="dims"></p>
+<div id="stats">
+<div><span>Ширина губки</span><output id="depth"></output></div>
+<div><span>Заход на рамку</span><output id="disk"></output></div>
+</div><small>По модели SM-X205 без чехла. Размеры при расположении планшета по центру.</small>
+</section>
+<nav id="frameNav"><button id="rear" class="on">Сзади</button><button id="front">Спереди</button><button id="edge">Крупно</button></nav>
+<section id="explore">
+  <div class="row"><label for="sep">Снятие планшета</label><output id="outSep"></output></div>
+  <input id="sep" type="range" min="0" max="100" step="1" value="0">
+  <span class="ends"><span>Закрыто</span><span>Планшет снят</span></span>
+  <nav id="look"><button>Со стороны экрана</button><button class="on">Сзади</button></nav>
+  <p id="method"></p>
+</section>
+<div class="controls">
+<div class="adjust"><div class="spin"><div id="dialT" class="dial" aria-hidden="true"><div class="mark"></div></div></div>
+<div><div class="row"><label for="T">Экран</label><output id="outT"></output></div><input id="T" type="range" min="0" max="45" step="5" value="45"><span class="ends"><span>0°</span><span>Шаг 5°</span><span id="maxT">45°</span></span></div></div>
+<div class="adjust"><div class="spin"><div id="dialH" class="dial" aria-hidden="true"><div class="mark"></div></div></div>
+<div><div class="row"><label for="H">Высота оси</label><output id="outH"></output></div><input id="H" type="range" min="120" max="200" step="4" value="160"><span class="ends"><span id="minH">120</span><span>Шаг 4 мм</span><span>200</span></span></div></div>
+</div>
+<section><strong>Ориентация экрана</strong><nav id="mode"><button class="on">Альбомная</button><button>Книжная</button></nav></section>
+<label><input id="show" type="checkbox" checked>Показать планшет</label>
+<p id="info"></p>
+<nav><button id="demo">Показать ход</button><button id="reset">Сбросить</button></nav>
+<small>Прототип для PLA. Зазоры, фиксацию вала и прочность губок нужно проверить на печатных деталях.</small>
+</aside></main>
+<script>
+const data=/*parts*/[], $=id=>document.getElementById(id),canvas=document.querySelector('canvas'),gl=canvas.getContext('webgl2',{antialias:true});
+const vs=`#version 300 es
+layout(location=0) in vec3 p;
+uniform vec3 moveBy,center;
+uniform vec2 orbit, ratio;
+uniform float angle,turn,cam; uniform vec2 shift;
+out vec3 local,pos;
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
+void main(){
+vec3 q=p;local=q;
+vec2 axis=vec2(-44.,-11.1);
+q.xz=rot(-cam)*(q.xz-axis)+axis+shift;
+q.xy=rot(turn)*q.xy;q.yz=rot(angle)*q.yz;
+q+=moveBy-center;
+q.xy=rot(orbit.x)*q.xy;q.yz=rot(orbit.y)*q.yz;
+pos=vec3(q.x,q.z,-q.y);gl_Position=vec4(pos.xy*ratio,-pos.z/930.,1.);
+}`;
+const fs=`#version 300 es
+precision highp float;
+in vec3 pos, local;uniform vec3 base;uniform int screen;
+out vec4 color;
+void main(){
+vec3 N=normalize(cross(dFdx(pos),dFdy(pos)));vec3 L=normalize(vec3(-.5,.9,.6));float f=max(dot(N,L),0.);
+vec3 c=base*(.64+.65*f+.18*N.y)+vec3(.16)*pow(max(0.,dot(N,normalize(L+vec3(0,0,1)))),22.);
+c+=.07*pow(1.-abs(N.z),3.);
+if(screen==1){float t=local.y*.021-local.x*.013+.45*sin(.019*local.x);c=mix(vec3(.045,.1,.18),vec3(.18,.42,.49),.5+.5*cos(t));c+=.24*exp(-abs(t-.64)*4.);}
+color=vec4(c,1.);
+}`;
+const rad=Math.PI/180,clamp=(v,l,h)=>Math.max(l,Math.min(v,h)),R=40/Math.PI,B=51+R,D=128/Math.PI;
+let yaw=-1.85,pitch=.12,zoom=1,view=4,mode=0,lean=8,offset=18,variant=1;
+const state={T:45,H:160,Q:0,K:0,pT:0,pH:0,S:0};
+let backview=true,face=0;
+let frame=0,playing=false,spinning=false,buttons,draw,targets=[];
+function original(g){
+ const {T,H,Q,K,pT,pH}=state,t=T*rad;
+ if(g=='fixed')return [0,0,0,0,0];
+ if(g=='slide')return [0,0,H,0,0];
+ if(g=='tilt')return [0,0,H,-t,0];
+ if(g.startsWith('lift'))return [g.endsWith('Knob')?pH:0,18-R,H-42,-(H-120)/R,0];
+ if(g.startsWith('drive'))return [g.endsWith('Knob')?pT:0,96/Math.PI*Math.cos(42*rad),H+96/Math.PI*Math.sin(42*rad),3*t,0];
+ const [x,y,z,roll]=mount(g);
+ return [x,-z*Math.cos(t)+y*Math.sin(t),H+z*Math.sin(t)+y*Math.cos(t),Math.PI/2-t,roll];
+}
+function mount(g){
+ const pin=g=='key',k=pin?state.K:0;
+ const turn=pin?Math.max(0,60-10*k)*rad:0;
+ // Rotate the B06 plunger around its own axis, 24 mm above the hub centre.
+ const px=variant?-17.4:0,py=variant?19.75:24;
+ const tx=px*(1-Math.cos(turn))+py*Math.sin(turn),ty=py*(1-Math.cos(turn))-px*Math.sin(turn);
+ const travel=3.4*clamp((k-6)/11,0,1);
+ return [tx,ty,38-travel,g=='screen'?-state.Q*rad:turn];
+}
+function position(a=lean,b=offset+13-1.75){
+ const t=a*rad,c=Math.cos(t),s=Math.sin(t);
+ return {c,s,t,y:130*Math.tan(t)-39.5*(1/c-1)-b};
+}
+function pose(g){
+ const {t,s,c,y:move}=position();
+ if(g=='base')return [0,0,0,0,0];
+ if(g=='collar')return [0,-offset,0,0,0];
+ const [x,y,z,theta,roll]=original(g);
+ if(['key','head','screen'].includes(g))
+    return [x,y+move+(state.H-160)*s,z+(state.H-160)*(c-1),theta,roll];
+ return [x,move+y*c+(z-160)*s,160-y*s+(z-160)*c,theta-t,roll];
+}
+
+let keepT=45;
+function choose(i){if(playing)settle();if(i!==variant){
+ if(variant===1){keepT=state.T;state.T=Math.min(30,state.T)}else if(state.T===30)state.T=Math.max(30,keepT)
+ }variant=i;if(view===5&&i===0)camera(4);else sync()}
+function syncMount(){
+ [...$('plates').children].forEach((el,i)=>{el.classList.toggle('on',i===variant);el.setAttribute('aria-pressed',i===variant)});
+ $('version').textContent=variant?'B08':'B07';
+ $('dims').textContent=variant?'Две направляющие и подвижная левая сторона. Четыре короткие губки заходят на рамку по краям.':'Две половины крестовины соединены шпонкой. Четыре угловые накладки удерживают планшет.';
+ $('depth').textContent=variant?'11,6 мм':'21,6 мм';$('disk').textContent=variant?'2,5 мм':'3,25 мм';
+ const progress=state.S;
+ $('sep').value=progress;
+ $('outSep').textContent=(progress<21?'1 / 4':progress<51?'2 / 4':progress<71?'3 / 4':'4 / 4');
+ $('method').textContent=progress<21?'Поверни оранжевый вал на 180°. Плоские участки освободят обе направляющие.':progress<51?'Раздвинь рамку на 12 мм. Подвижная часть находится слева, если смотреть на экран.':progress<71?'Удерживая планшет, сдвинь его на 5 мм в сторону открытого захвата.':'Вынь планшет в сторону экрана. Для установки выполни движения в обратном порядке.';
+ $('demo').textContent=playing?'Остановить':view===5?(progress>99?'Установить':'Снять планшет'):view===4?'Показать поворот':view===2?'Показать наклон':'Показать ход';
+}
+function sync(){
+ syncMount();
+ const {H,T}=state;
+ $('T').max=variant?45:30;$('maxT').textContent=$('T').max+'°';
+ $('outH').textContent=Math.round(H)+' мм';$('outT').textContent=Math.round(T)+'°';
+ $('H').min=mode?148:120;$('minH').textContent=$('H').min;
+ $('H').value=H;$('T').value=T;
+ $('dialH').firstChild.style.transform='rotate('+((H-120)*4.5)+'deg)';
+ $('dialT').firstChild.style.transform='rotate('+(-T*3)+'deg)';
+ [...$('mode').children].forEach((el,i)=>el.classList.toggle('on',i==mode));
+ $('info').textContent=view===3?(variant?'До 45° от вертикали. Фиксатор поворота смещён в сторону от рейки. В режиме «Рамка» видны захваты и замок.':'Ограничение B07 — 30° от вертикали. Дальше фиксатор на малой высоте касается рейки.'):view===5?'Демонстрация B08. При снятии и установке поддерживай планшет рукой. Сначала испытай механизм на макете.':view===4?(variant?'Вид без стойки. В режиме «Снятие» можно вручную пройти четыре шага. Сними галочку «Показать планшет», чтобы рассмотреть пустую рамку.':'Вид без стойки. Переключай B07 и B08, чтобы сравнить геометрию в одном масштабе.'):view==2?'Крышка и ручки скрыты. Меняй угол или нажми «Показать наклон». Поворот верхней шестерни на 15° наклоняет экран на 5°.':mode?'В книжном режиме ось можно опустить до 148 мм. Для смены ориентации нужна высота от 172 мм.':H<172?'Перед поворотом модель сначала поднимет ось до 172 мм, чтобы угол экрана прошёл над основанием. На настоящей стойке это делается вручную.':'Вытяни ручку, поверни и прижми обратно. Четыре выступа должны войти в пазы фиксатора. Поворот экрана на 90° остаётся ручным.';
+ draw();
+}
+async function start(){
+ const prog=gl.createProgram();
+ for(const [type,src] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
+  const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));gl.attachShader(prog,sh);
+ }
+ gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));gl.useProgram(prog);
+ const u=Object.fromEntries(['cam','shift','ratio','orbit','center','moveBy','angle','turn','screen','base'].map(s=>[s,gl.getUniformLocation(prog,s)]));
+ const obj=[];
+ for(const [name,group,hide,color,encoded,version] of data){
+  const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+  const raw=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const verts=Float32Array.from(new Int16Array(raw),v=>v*.01);
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,verts,gl.STATIC_DRAW);
+  obj.push({name,group,hide,version,color,buf,n:verts.length/3,tablet:['display','camera','case'].includes(name)});
+ }
+ gl.enableVertexAttribArray(0);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);
+ draw=()=>{
+   const px=Math.min(devicePixelRatio,2),w=Math.round(canvas.clientWidth*px),h=Math.round(canvas.clientHeight*px);
+   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+   const cut=view===5,gears=view==2,close=view===4,origin=pose('slide');
+   const stage=cut||close,z=close&&face===2;
+   const tall=close&&state.Q>0;
+   const s=stage?(z?Math.min(w/50,h/102):cut?Math.min(w/165,h/128):tall?Math.min(w/163,h/180):Math.min(w/153,h/132))*zoom:(gears?Math.min(w/82,h/96):view===3?Math.min(w/146,h/210):Math.min(w/176,h/210))*zoom;
+   const alpha=(cut?0:state.Q)*rad;
+   const center=stage?(z?[110*Math.cos(alpha),0,-110*Math.sin(alpha)]:[0,cut?-8:0,0]):gears?[16,origin[1]+12,origin[2]-12]:[0,-10,view===3?149:149];
+   const p=cut?state.S:0;
+   const phase=(a,b)=>clamp((p-a)/(b-a),0,1);
+   const pinAngle=Math.PI*(1-phase(0,20)),opening=12*phase(20,50);
+   gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   gl.uniform2f(u.ratio,s/w,s/h);gl.uniform2f(u.orbit,yaw,pitch);gl.uniform3fv(u.center,center);
+   for(let o of obj){
+    if(o.version!=2&&o.version!=variant)continue;
+    if((o.tablet&&!$('show').checked&&!cut)||(gears&&o.hide))continue;
+    if(stage&&!['screen','jaw','latch'].includes(o.group))continue;
+    if(stage&&o.name==='09')continue;
+    if(gears&&['endcap','hub_spot'].includes(o.name))continue;
+    const g=['latch','jaw'].includes(o.group)?'screen':o.group;
+    const [x,y,z,theta,turn]=stage?[0,0,0,Math.PI/2,-alpha]:pose(g);
+    gl.uniform1f(u.cam,o.group==='latch'?pinAngle:0);
+    gl.uniform2f(u.shift,o.group==='jaw'?-opening:o.tablet?-5*phase(50,70):0,o.tablet?34*phase(70,100):0);
+    gl.uniform3f(u.moveBy,x,y,z);gl.uniform1f(u.angle,theta);gl.uniform1f(u.turn,turn);
+    gl.uniform3fv(u.base,o.color);gl.uniform1i(u.screen,+(o.name=='display'));
+    gl.bindBuffer(gl.ARRAY_BUFFER,o.buf);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,o.n);
+   }
+   targets=[];
+   if(!gears&&!stage&&Math.sin(yaw)<-.3)for(const id of ['H','T']){
+     let [x,y,z]=pose(id=='H'?'liftKnob':'driveKnob');x+=45-center[0];y-=center[1];z-=center[2];
+     const U=x*Math.cos(yaw)-y*Math.sin(yaw),V=(x*Math.sin(yaw)+y*Math.cos(yaw))*Math.sin(pitch)+z*Math.cos(pitch);
+     targets.push({x:(w+U*s)/(2*px),y:(h-V*s)/(2*px),r:(id=='H'?19:17)*s/(2*px),id})
+   }
+ };
+
+ const stages=[[-2.65,.23],[-.50,.24],[-1.73,.14],[-Math.PI/2,0],[-2.90,.17],[-2.28,.32]];
+ function frameAngle(i){
+   face=i;zoom=1;
+   [yaw,pitch]=[[-2.90,.17],[0,0],[-.40,.11]][i];
+   [...$('frameNav').children].forEach((b,j)=>b.classList.toggle('on',j===i));sync()
+ }
+ function camera(i){
+    if(playing)settle();
+    document.body.classList.toggle('explode',i===5);
+    document.body.classList.toggle('onlyframe',i===4);
+    canvas.parentElement.classList.toggle('detail',i===2||i===4||i===5);
+    if(i===5)variant=1;
+    stages[5]=backview?[-2.48,.24]:[-.66,.22];
+    view=i;zoom=1;[yaw,pitch]=stages[i];
+    [...$('view').children].forEach((e,j)=>e.classList.toggle('on',j===i));if(i===4)frameAngle(face);else sync()
+ }
+ [...$('plates').children].forEach((el,i)=>el.onclick=()=>choose(i));
+ [...$('frameNav').children].forEach((e,i)=>e.onclick=()=>frameAngle(i));
+ [...$('view').children].forEach((e,i)=>e.onclick=()=>camera(i));
+ $('sep').oninput=e=>{if(playing)settle();state.S=+e.target.value;sync()};
+ [...$('look').children].forEach((el,i)=>el.onclick=()=>{
+  backview=!!i;[...$('look').children].forEach((q,j)=>q.classList.toggle('on',i===j));camera(5);
+ });
+ function stop(){cancelAnimationFrame(frame);playing=false;spinning=false;$('demo').textContent='Показать ход';$('demo').classList.remove('running')}
+ function snap(id,v){return id=='H'?clamp(Math.round(v/4)*4,mode?148:120,200):clamp(Math.round(v/5)*5,0,variant?45:30)}
+ function settle(){
+   stop();state.H=snap('H',state.H);state.T=snap('T',state.T);
+   state.pH=state.pT=state.K=0;state.Q=mode*90;sync()
+ }
+ function animate(sequence,auto=false){
+  stop();playing=true;
+  if(auto){$('demo').textContent='Остановить';$('demo').classList.add('running')}
+  function step(){
+   if(!sequence.length){settle();return}
+   const [key,end,duration]=sequence.shift(),start=performance.now(),from=state[key];
+   function tick(time){
+    const t=clamp((time-start)/duration,0,1);
+    state[key]=from+(end-from)*(.5-.5*Math.cos(Math.PI*t));sync();
+    if(t>=1){if(key=='Q')mode=end==90?1:0;step()}else frame=requestAnimationFrame(tick);
+   }frame=requestAnimationFrame(tick);
+  }step();
+ }
+ function wind(id,val,speed){return [['p'+id,3.2,140],[id,val,speed],['p'+id,0,140]]}
+ function turn(to){return [['K',17,750],['Q',to,1300],['K',0,750]]}
+ ;[...$('mode').children].forEach((e,i)=>e.onclick=()=>{
+  settle();if(mode==i)return;
+  animate([...(state.H<172?wind('H',172,680):[]),...turn(i*90)]);
+ });
+ $('demo').onclick=()=>{
+  if(playing){settle();return}
+  if(view===5){
+    const sequence=state.S>99?[70,50,20,0]:[20,50,70,100].filter(i=>i>state.S);
+    animate(sequence.map(i=>['S',i,1050]),true);return;
+  }
+  if(view===4){animate([...(state.H<172?wind('H',172,400):[]),...turn(mode?0:90)],true);return}
+  if(view===2){
+   const high=variant?45:30;const turns=state.T===0?[high,0]:[0,high,0];
+   animate(turns.flatMap(v=>wind('T',v,1680)),true);return
+  }
+  const prep=mode?[...(state.H<172?wind('H',172,600):[]),...turn(0)]:[];
+  animate([...prep,...wind('H',120,1100),...wind('T',variant?45:30,1400),...wind('H',200,1900),...wind('T',0,1100),...turn(90),...wind('H',172,900),...wind('T',10,600)],true);
+ };
+ let timer;
+ function adjust(id,value,end=false){
+  if(playing)settle();
+  state[id]=snap(id,value);clearTimeout(timer);state.pH=state.pT=0;state['p'+id]=end?0:3.2;
+  sync();
+  if(!end)timer=setTimeout(()=>{if(!playing&&!spinning){state['p'+id]=0;sync()}},260)
+ }
+ function grab(e,id,el){
+  if(playing)settle();
+  clearTimeout(timer);el.setPointerCapture(e.pointerId);
+  let y=e.clientY,x=e.clientX,current=state[id],cx,cy,last,straight=false;
+  if(el!==canvas){
+   const b=el.getBoundingClientRect();cx=b.left+b.width/2;cy=b.top+b.height/2;last=Math.atan2(y-cy,x-cx);straight=Math.hypot(y-cy,x-cx)<12
+  }
+  spinning=true;state['p'+id]=3.2;sync();
+  el.onpointermove=m=>{
+   let d;
+   if(!straight && cx!==undefined && Math.hypot(m.clientX-cx,m.clientY-cy)>12){
+     const theta=Math.atan2(m.clientY-cy,m.clientX-cx);
+     d=Math.atan2(Math.sin(last-theta),Math.cos(last-theta))*(id=='H'?-R:60/Math.PI);last=theta;
+   }else d=(y-m.clientY)*(id=='H'?.52:.17);
+   y=m.clientY;current=clamp(current+d,+$(id).min,+$(id).max);state[id]=current;sync()
+  };
+  el.onlostpointercapture=()=>{el.onpointermove=null;spinning=false;adjust(id,state[id],true)};
+ }
+ for(const id of ['H','T']){
+  $(id).oninput=e=>adjust(id,+e.target.value);
+  const knob=$('dial'+id);knob.onpointerdown=e=>grab(e,id,knob);
+  knob.onwheel=e=>{e.preventDefault();adjust(id,state[id]-Math.sign(e.deltaY)*(id=='H'?4:5))};
+ }
+ $('show').onchange=draw;
+ $('reset').onclick=()=>{stop();mode=0;Object.assign(state,{T:0,H:160,Q:0,K:0,pT:0,pH:0,S:0});$('show').checked=true;variant=1;state.S=0;keepT=45;face=0;backview=true;
+ [...$('look').children].forEach((q,j)=>q.classList.toggle('on',j===1));camera(4)};
+ canvas.onpointerdown=e=>{
+  const hit=targets.find(a=>Math.hypot(a.x-e.offsetX,a.y-e.offsetY)<a.r);
+  if(hit){grab(e,hit.id,canvas);return}
+  canvas.setPointerCapture(e.pointerId);let x=e.clientX,y=e.clientY;
+  canvas.onpointermove=m=>{yaw+=(m.clientX-x)*.009;pitch=clamp(pitch+(m.clientY-y)*.008,-1.55,1.55);x=m.clientX;y=m.clientY;draw()};
+  canvas.onlostpointercapture=()=>canvas.onpointermove=null;
+ };
+ canvas.onwheel=e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.55,3.8);draw()};
+ window.onresize=draw;camera(3);$('msg').textContent='Мышь — обзор　·　Колесо — масштаб';
+}
+start().catch(e=>{console.error(e);$('msg').textContent='Открой файл в браузере с WebGL 2.'});
+</script></html>

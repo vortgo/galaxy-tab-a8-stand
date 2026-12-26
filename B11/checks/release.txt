@@ -1,0 +1,11 @@
+Mesh contact 05 06 CAD common volume mm^3 0.0
+Mesh contact 25 25L CAD common volume mm^3 0.0
+STEP read back 37 solids
+STEP OK
+01_Base 2 OK
+02_Transmission 11 OK
+03_Carrier 8 OK
+04_Upper 1 OK
+05_Lower 1 OK
+06_Locks 14 OK
+B11_02_05 2 OK

@@ -1,0 +1,4 @@
+0 mm: pin insertion, clip insertion, locked pose and unlocked opening clear
+18 mm: pin insertion, clip insertion, locked pose and unlocked opening clear
+Nominal first stop contact at 0.584 mm of 3.65 mm reference flexure, tooth overlap 2.252 mm
+0..18 mm released slide clear, tooth obstructs both 1.8 mm departures with stop. Approximate kinematics only, not a load test.

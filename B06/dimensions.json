@@ -1,0 +1,40 @@
+{
+  "B05": {
+    "0": {
+      "horizontal": 112.45,
+      "part": "upper_bridge"
+    },
+    "10": {
+      "horizontal": 111.63,
+      "part": "upper_bridge"
+    },
+    "30": {
+      "horizontal": 105.22,
+      "part": "upper_bridge"
+    },
+    "carrier_cm3": 215.77,
+    "mechanism_cm3": 336.34,
+    "pivot_mm": 54,
+    "diameter_mm": 74,
+    "tablet_torque_Nm": 0.2863
+  },
+  "B06": {
+    "0": {
+      "horizontal": 96.45,
+      "part": "upper_bridge"
+    },
+    "10": {
+      "horizontal": 95.87,
+      "part": "upper_bridge"
+    },
+    "30": {
+      "horizontal": 91.36,
+      "part": "upper_bridge"
+    },
+    "carrier_cm3": 176.6,
+    "mechanism_cm3": 292.89,
+    "pivot_mm": 38,
+    "diameter_mm": 79,
+    "tablet_torque_Nm": 0.2066
+  }
+}

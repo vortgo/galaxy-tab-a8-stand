@@ -1,0 +1,3 @@
+join 101 poses within moving group OK
+test 101 poses within moving group OK
+All consecutive common transforms agree allowing relocation of the bench assembly. Rest positions OK.

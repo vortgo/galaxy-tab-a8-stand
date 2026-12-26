@@ -1,0 +1,16 @@
+451 samples, minimum/maximum nominal gear clearance mm 0.09383890992008717 0.10589927380160509
+902 off-phase controls collided as expected.
+08 rail at 45 deg, min sampled gap mm 2.783
+08 rack at 45 deg, min sampled gap mm 4.29
+08 slide at 45 deg, min sampled gap mm 1.559
+fork sideplate at 45 deg, min sampled gap mm 0.242
+fork slide at 45 deg, min sampled gap mm 0.5
+saddle rail at 45 deg, min sampled gap mm 17.331
+latch rail at 45 deg, min sampled gap mm 17.05
+jaw rail at 45 deg, min sampled gap mm 21.074
+device rail at 45 deg, min sampled gap mm 13.771
+detent 0 deg, geometric stop at -0.88
+detent 45 deg, geometric stop at 45.88
+350 poses, 360 directions per pose, base 350g, effective density .90 g/cm3
+0.. 30 min moment Nm 0.6146 min critical press N 3.2357 at q,h,t [ 90. 200.   0.]
+0.. 45 min moment Nm 0.6146 min critical press N 3.2357 at q,h,t [ 90. 200.   0.]

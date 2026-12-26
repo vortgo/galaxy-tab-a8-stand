@@ -1,0 +1,7 @@
+sector: 3.326 cm3, one watertight solid, Zmin=0
+pinion_12: 0.619 cm3, one watertight solid, Zmin=0
+base_1: 2.371 cm3, one watertight solid, Zmin=0
+base_2: 2.369 cm3, one watertight solid, Zmin=0
+Layout extent in mm [69.66 66.    9.1 ]; solid cm3 8.685
+Plate 1, pitch centres 30.558 mm, 301 poses, clearance 0.100..0.104 mm, 602 off-phase controls blocked.
+Plate 2, pitch centres 30.758 mm, 301 poses, clearance 0.186..0.191 mm, 602 off-phase controls blocked.

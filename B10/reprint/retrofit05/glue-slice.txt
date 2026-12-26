@@ -1,0 +1,14 @@
+B10_05L_Glue_Test_PLA1
+; total filament used [g] = 0.49
+; estimated printing time (normal mode) = 4m 54s
+; brim_width = 5
+; enable_support = 0
+; layer_height = 0.2
+; sparse_infill_pattern = gyroid
+M106 P2 S0
+M140 S60
+M106 P101 S0 ; L+R_PLA_Turbo_Fan_0-255
+M106 P2 S0 ; Center_Fresch_Air_Input_Fan_for_PLA30%_(80_0-255) 
+M106 P2 S0
+M140 S60 ; set bed temperature
+M106 P2 S0

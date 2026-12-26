@@ -1,0 +1,12 @@
+Nominal rigid poses. Compliant insertions checked separately.
+B enters A   65   hits 0
+C drops into pocket   65   hits 0
+D through two bores   65   hits 0
+A-E locked, either detent   2   hits 0
+B travels in guide   65   hits 0
+F and H   65   hits 0
+F-H locked   1   hits 0
+L through K   65   hits 0
+Seat K against rack J   65   hits 0
+Gear rolls, 4mm pitch   181   hits 0
+Upper right corner   65   hits 0

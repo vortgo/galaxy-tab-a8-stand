@@ -1,0 +1,30 @@
+301 nominal inclinations, min and max nearest tooth gap mm 0.09400107641453868 0.10589927380160509
+All 602 incorrect phase controls collided as expected.
+equivalent wheel teeth 48 pitch radius 30.557749073643905 force N (tablet only, T=0) 6.759831867922589
+equivalent wheel teeth 36 pitch radius 22.91831180523293 force N (tablet only, T=0) 9.013109157230119
+drive 16 mm probe clearance for opposed positions / directions from rear round to top, degrees
+  0  2.79  -0.16 fork
+ 15  2.80  -0.74 endcap
+ 30  2.72  -1.01 endcap,hub_spot
+ 45  2.84  -1.42 endcap,hub_spot
+ 60  2.81  0.64 
+ 75  2.79  2.00 
+ 90  2.80  2.00 
+105  2.80  2.00 
+120  2.81  2.00 
+135  2.85  2.00 
+150  1.87  2.71 
+165  -0.29  2.81 fork
+lift 16 mm probe clearance for opposed positions / directions from rear round to top, degrees
+  0  2.79  -1.60 12
+ 15  2.81  -2.60 12
+ 30  2.81  -3.72 12
+ 45  2.87  -0.21 12
+ 60  2.82  2.82 
+ 75  2.80  2.80 
+ 90  2.34  2.79 
+105  0.05  2.80 
+120  -1.56  2.84 fork
+135  -0.76  2.86 fork,12
+150  -3.30  2.72 12
+165  -4.34  2.80 12

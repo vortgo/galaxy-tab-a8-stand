@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>B10 · Пошаговая сборка стойки</title>
+<style>/*CSS*/</style></head>
+<body>
+<header>
+<button id="menu" class="icon" aria-label="Список шагов" data-i="menu"></button>
+<button class="home" id="home"><span class="logo" data-i="logo"></span><strong>B10</strong></button>
+<span class="slash"></span><div class="brand">Сборка стойки <span>Galaxy Tab A8</span></div>
+<div class="space"></div><a id="kit" href="Checklist.html" target="_blank" rel="noopener" data-i="box">Комплект<span data-i="out"></span></a>
+<button id="help" class="icon" title="Как пользоваться" aria-label="Как пользоваться" data-i="question"></button>
+</header>
+<div id="shade"></div>
+<div class="layout">
+<aside id="rail"><div class="railHead"><b>Этапы сборки</b><button id="hide" class="icon" aria-label="Закрыть список" data-i="x"></button></div>
+<nav id="chapters"></nav>
+<div class="foot"><div><b>Готово</b><span id="count"></span></div><div class="line"><i id="progress"></i></div></div></aside>
+<main id="viewer">
+<div id="scene"><canvas id="canvas" aria-label="Интерактивная модель стойки. Вращай мышью или пальцем."></canvas><div id="tags"></div></div>
+<div id="modes" class="floating"><button id="zone" class="sel">Узел</button><button id="part">Деталь</button><button id="ray">Внутри</button></div>
+<div id="viewTitle"><span></span>Общий вид</div>
+<button id="expand" data-i="expand" class="floating icon" aria-label="Развернуть модель" title="Развернуть модель"></button>
+<div id="camera" class="floating">
+<button id="plus" class="icon" data-i="plus" aria-label="Приблизить" title="Приблизить"></button><button id="minus" data-i="minus" class="icon" aria-label="Отдалить" title="Отдалить"></button>
+<button id="full" data-i="focus" class="icon" aria-label="Уместить всю сборку" title="Уместить всю сборку"></button>
+<button id="reset" data-i="rotate" class="icon" aria-label="Вернуть исходный ракурс" title="Вернуть исходный ракурс"></button></div>
+<div id="introHint" data-i="drag">Вращай модель мышью или пальцем</div>
+<div id="player">
+<button id="play" class="icon" title="Воспроизвести" aria-label="Воспроизвести"></button>
+<div class="scrub"><div><button id="before">До</button><b id="playTitle"></b><button id="after">После</button></div>
+<input type="range" min="0" max="1000" value="0" id="time" aria-label="Ход операции"></div>
+<button id="speed" title="Скорость показа">1×</button></div>
+<div id="fallback" hidden>Не удалось включить 3D. Инструкция и изображения деталей доступны справа или ниже.</div>
+</main>
+<section id="panel">
+<article id="details" aria-live="polite"></article>
+<div class="next"><button id="prev" class="icon" data-i="back" aria-label="Назад" title="Назад"></button><button id="next"></button></div>
+</section>
+</div>
+<dialog id="dialog"><button id="close" class="icon" aria-label="Закрыть" data-i="x"></button><h2>Как пользоваться</h2>
+<p>Выбери главу и шаг. Нажми треугольник, чтобы увидеть движение. Ползунок позволяет остановиться в любом положении.</p>
+<p><b>Узел</b> показывает посадку. <b>Деталь</b> оставляет только то, что сейчас в руках. <b>Внутри</b> делает окружающие детали прозрачными. Цвет пластика указан на карточке.</p>
+<p>Вращай модель одним пальцем или мышью. Два пальца меняют масштаб и сдвигают вид. На компьютере используй колёсико и правую кнопку.</p>
+<p><b>← →</b> меняют шаг, <b>Пробел</b> запускает и останавливает движение. <b>R</b> возвращает ракурс. <b>Esc</b> закрывает развёрнутый вид.</p>
+<p>«Готово» ставит отметку и открывает следующий шаг. Можно снять отметку в карточке. Прогресс хранится в этом браузере, отдельно от списка деталей.</p>
+<p>Положение деталей рассчитано по моделям. Изгиб пружины и лапок показан приближённо. Проверяй реальную посадку без нагрузки.</p>
+</dialog>
+<script>/*THREE*/</script><script>/*CONTROLS*/</script>
+<script>const kitData=/*DATA*/{};</script>
+<script>/*LESSONS*/</script><script>/*APP*/</script></body></html>

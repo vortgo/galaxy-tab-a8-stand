@@ -1,0 +1,20 @@
+* text=auto
+*.py text eol=lf
+*.sh text eol=lf
+*.csv text eol=crlf
+*.stl binary
+*.blend binary
+*.3mf binary
+*.step binary
+*.brep binary
+*.zip binary
+*.jpg binary
+*.png binary
+*.html -text
+*.js -text
+B10/cache/** linguist-generated=true
+B11/cache/** linguist-generated=true
+*.html linguist-generated=true
+*.step linguist-generated=true
+*.brep linguist-generated=true
+B10/reprint/tight/*.js linguist-vendored=true

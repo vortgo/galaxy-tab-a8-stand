@@ -1,0 +1,7 @@
+Nominal overlap volume mm3 0.0
+Nominal contact area all faces mm2 68.44
+Nominal lateral gap to #34 0.18
+05G clear in 51 spring insertion, 127 rail, 71 approximate flex poses
+B5+C5 clear in 51 spring insertion, 127 rail, 71 approximate flex poses
+CAD only. Adhesion, applied glue thickness, printed clearances, loads and wear untested.
+25L_Guide volume ml 0.339 extents [7.17 7.   9.3 ]

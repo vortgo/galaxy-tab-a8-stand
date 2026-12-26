@@ -1,0 +1,4 @@
+2883 poses. Minimum frame height / H / T / Q (20.56678317510115, 148, 0, 90)
+full clearance from plane of flat top, mm 8.567
+mini clearance from plane of flat top, mm 4.567
+open clearance from plane of flat top, mm 6.567

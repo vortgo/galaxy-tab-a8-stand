@@ -1,0 +1,80 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B10 · 06G – 08G · Где снять поддержки</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1b303a;background:#edf2f3;font:15px/1.45 system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 3.2vw;flex-wrap:wrap;background:#fbfcfc}
+header{border-bottom:1px solid #d5dfe2}footer{border-top:1px solid #d5dfe2}
+small{font-size:11px;letter-spacing:1.75px;font-weight:720;color:#52666e}h1{font-size:clamp(18px,2vw,26px);margin:2px 0 0;letter-spacing:-.7px;line-height:1.2}
+main{flex:1;min-height:0;position:relative;background:radial-gradient(ellipse,#fff,#e3ebee)}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+nav{display:flex;gap:4px;padding:4px;border:1px solid #d8e2e4;background:#edf2f3;border-radius:12px;flex-wrap:wrap}
+button{color:#233b46;cursor:pointer;border:none;background:none;font:600 14px system-ui;border-radius:8px;padding:10px 15px;white-space:nowrap}button:hover{background:#dce7ea}button.on{color:white;background:#1a3745}
+i{border-radius:3px;display:inline-block;width:11px;height:11px;margin-right:8px}#msg{position:absolute;top:15px;left:0;right:0;text-align:center;pointer-events:none;color:#465d65;font-size:14px}#msg span{background:#ffffffde;padding:5px 12px;border-radius:8px}p{margin:0;color:#546873;font-size:13px}b{color:#233f4d}
+@media(max-width:820px){header,footer{justify-content:center;text-align:center;padding:10px 6px;gap:8px}button{padding:9px 7px;font-size:12px}nav{gap:1px;justify-content:center}#msg{font-size:12px;top:9px}p{font-size:12px}i{margin-right:4px;width:9px;height:9px}}
+</style>
+<header><div><small>B10　/　06G – 08G　·　ПРОВЕРКА НАРЕЗКИ</small><h1>Где снять поддержки</h1></div>
+<nav id="parts"><button>15 · Высота</button><button>19 · Наклон</button><button>26 · Верх</button><button>27 · Низ</button></nav>
+<nav id="modes"><button>С опорами</button><button>Только деталь</button></nav></header>
+<main><canvas></canvas><div id="msg"><span><i style="background:#218f91"></i>Сохранить　<i style="background:#ee6a27"></i>Снять</span></div></main>
+<footer><nav id="views"><button>Объём</button><button>Сверху</button><button>Снизу</button><button>Сбоку</button></nav>
+<p><b>Оранжевым показаны опоры без каймы. Вал 14 и упор 25L печатаются без опор.</b><br>Тяни для поворота · Колесо для масштаба · Пробел скрывает и возвращает опоры</p></footer>
+<script>/*three*/
+</script><script>/*controls*/
+</script><script>
+const T=THREE,canvas=document.querySelector('canvas'),box=canvas.parentElement,scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.1,3000)
+const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true})
+renderer.setPixelRatio(Math.min(2,window.devicePixelRatio));camera.up.set(0,0,1)
+const orbit=new T.OrbitControls(camera,canvas)
+orbit.minZoom=.42;orbit.maxZoom=16
+const data=/*parts*/
+
+const keys=['15','19','26','27']
+function shape(raw){
+ const a=new Int16Array(Uint8Array.from(atob(raw),c=>c.charCodeAt(0)).buffer)
+ let g=new T.BufferGeometry()
+ g.setAttribute('position',new T.BufferAttribute(Float32Array.from(a,x=>x/100),3));g.computeBoundingBox();return g
+}
+const models=keys.map(k=>{
+ const g=shape(data[k].mesh);g.computeVertexNormals()
+ const mesh=new T.Mesh(g,new T.MeshPhongMaterial({color:0x218b91,specular:0x141414,shininess:24}))
+ mesh.add(new T.LineSegments(new T.EdgesGeometry(g,32),new T.LineBasicMaterial({color:0x063741,transparent:true,opacity:.43})))
+ const support=new T.LineSegments(shape(data[k].supports),new T.LineBasicMaterial({color:0xed601b}))
+ mesh.add(support);if(+k>20)mesh.rotation.z=-Math.PI/4;mesh.updateMatrixWorld();scene.add(mesh);return {mesh,support}
+})
+scene.add(camera,new T.AmbientLight(0xffffff,.48))
+for(let [x,y,z,k] of [[-3,5,4,.85],[4,-1,2,.34],[1,2,-4,.32]]){
+ const light=new T.DirectionalLight(0xffffff,k);light.position.set(x,y,z);camera.add(light,light.target)
+}
+const select=[...document.querySelectorAll('#parts button')],angles=[...document.querySelectorAll('#views button')],modes=[...document.querySelectorAll('#modes button')]
+let part=0,view=0,mode=0
+const draw=()=>renderer.render(scene,camera)
+function active(arr,k){arr.forEach((b,j)=>{b.classList.toggle('on',j===k);b.setAttribute('aria-pressed',j===k)})}
+function supportMode(m){
+ mode=m;models.forEach(p=>p.support.visible=!mode);active(modes,mode)
+ document.querySelector('#msg span').innerHTML='<i style="background:#218f91"></i>Сохранить'+(m?'　·　Опоры скрыты':'　<i style="background:#ed601b"></i>Снять')
+ draw()
+}
+function show(){
+ const w=box.clientWidth,h=box.clientHeight
+ renderer.setSize(w,h,false);models.forEach((m,j)=>m.mesh.visible=j===part)
+ const {mesh,support}=models[part]
+ const bounds=mesh.geometry.boundingBox.clone().union(support.geometry.boundingBox)
+ const center=bounds.getCenter(new T.Vector3()).applyMatrix4(mesh.matrixWorld)
+ camera.position.copy(center).addScaledVector(new T.Vector3(...[[.75,-1,-.60],[-.75,1,.62],[0,-.00001,-1],[-1,0,0]][view]).normalize(),600)
+ orbit.target.copy(center);camera.zoom=1;orbit.update();camera.updateMatrixWorld()
+ const extent=new T.Box3()
+ for(const g of [mesh.geometry,support.geometry]){
+  const a=g.attributes.position,q=new T.Vector3()
+  for(let j=0;j<a.count;j++)extent.expandByPoint(q.fromBufferAttribute(a,j).applyMatrix4(mesh.matrixWorld).applyMatrix4(camera.matrixWorldInverse))
+ }
+ const size=extent.getSize(new T.Vector3()),units=Math.max(size.x/(w*.91),size.y/(Math.max(1,h-60)*.94)),mid=extent.getCenter(new T.Vector3())
+ camera.left=mid.x-w*units/2;camera.right=mid.x+w*units/2;camera.top=mid.y+(h+36)*units/2;camera.bottom=camera.top-h*units
+ camera.updateProjectionMatrix();active(select,part);active(angles,view);supportMode(mode)
+}
+select.forEach((b,i)=>b.onclick=()=>{part=i;show()})
+angles.forEach((b,i)=>b.onclick=()=>{view=i;show()})
+modes.forEach((b,i)=>b.onclick=()=>supportMode(i))
+orbit.addEventListener('change',draw);orbit.addEventListener('start',()=>active(angles,-1))
+window.onresize=show;window.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)supportMode(1-mode)}}
+show();window.ready=true
+</script></html>

@@ -1,0 +1,11 @@
+G-code a00750c31132734b7c464a06d47006e637b2892dead23b47107bcce2a4ebe4a6
+Time 3h 52m 35s T1/T2/T3/T4 (g) 57.82, 19.64, 0.00, 0.00
+Changes 97 mixed model layers 96
+14L6 bounds mm 116.617 116.616 0.25 138.583 138.583 77.05 heads [2] support heads [] support max Z 0.0
+15 bounds mm 78.045 86.709 0.25 117.584 126.774 13.25 heads [2] support heads [1, 2] support max Z 0.85
+19 bounds mm 145.061 155.151 0.25 178.915 191.969 13.25 heads [2] support heads [1, 2] support max Z 0.85
+25L bounds mm 108.61 140.61 0.25 124.56 156.39 9.25 heads [2] support heads [] support max Z 0.0
+26 bounds mm 27.771 2.111 0.25 253.882 228.225 18.45 heads [1] support heads [1, 2] support max Z 15.85
+27 bounds mm 2.111 52.981 0.25 203.009 253.887 19.25 heads [1] support heads [1, 2] support max Z 16.65
+tower bounds mm 192.382 21.403 0.25 226.536 54.014 19.25 heads [] support heads [] support max Z 0.0
+OK. 6 objects, 6 brims. 220/210 C, bed 60 C, P101/P2 off. 14L6 key slot clear.

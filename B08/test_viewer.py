@@ -1,0 +1,60 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import tempfile,sys
+temp=tempfile.TemporaryDirectory()
+out=Path(sys.argv[2] if len(sys.argv)>2 else temp.name)
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=sys.argv[1],args=['--enable-unsafe-swiftshader'])
+ p=b.new_page(viewport={'width':1270,'height':845})
+ errors=[];p.on('pageerror',lambda msg:errors.append(str(msg)))
+ p.set_default_timeout(10000)
+ p.goto(Path('B08.html').resolve().as_uri())
+ p.wait_for_function('document.querySelector("#msg").textContent.startsWith("Мышь")')
+ assert p.evaluate('view===3&&state.T===45&&variant===1')
+ nav=lambda i:p.locator('#view button').nth(i).click()
+ variant=lambda i:p.locator('#plates button').nth(i).click()
+ def shot(i):p.screenshot(path=out/('B08_'+i+'.png'))
+ shot('default')
+ for i,t in [(0,30),(1,45)]:
+  variant(i)
+  assert float(p.locator('#T').input_value())==t and int(p.locator('#T').get_attribute('max'))==t
+  print('variant',i,'max',t,flush=True)
+ for i in [0,1,2,3,4]:
+  nav(i)
+  assert p.evaluate('view')==i
+  shot(str(i))
+ for n in ('rear','front','edge'):
+  p.locator('#'+n).click()
+  shot(n)
+ p.locator('#rear').click()
+ p.locator('#show').uncheck()
+ shot('bare')
+ p.locator('#show').check()
+ nav(5)
+ p.locator('#demo').click()
+ p.wait_for_function('state.S===100&&!playing')
+ shot('removed')
+ p.locator('#demo').click()
+ p.wait_for_function('state.S===0&&!playing')
+ print('Installed again',p.evaluate('state'),flush=True)
+ p.locator('#sep').fill('50');assert p.evaluate('state.S===50')
+ p.locator('#look button').first.click()
+ nav(3)
+ p.locator('#T').fill('0');p.locator('#T').fill('45')
+ p.locator('#H').fill('120');p.locator('#mode button').last.click()
+ p.wait_for_function('state.Q===90&&!playing')
+ p.locator('#H').fill('148')
+ print('portrait',p.evaluate('state'),flush=True)
+ assert p.evaluate('state.H===148 && state.T===45 && state.K===0')
+ shot('portrait')
+ p.locator('#reset').click()
+ nav(3)
+ for i in (0,1):
+  t=p.evaluate('targets['+str(i)+']')
+  p.mouse.move(t['x'],t['y']);p.mouse.down();p.mouse.move(t['x'],t['y']-46,steps=6);p.mouse.up()
+ print('drag',p.evaluate('state'))
+ assert p.evaluate('state.H>160 && state.T>0')
+ p.set_viewport_size({'width':390,'height':845});shot('mobile')
+ print('errors',errors,flush=True)
+ assert not errors
+ b.close()

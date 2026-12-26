@@ -1,0 +1,56 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06D · Смена головок</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f3f5;color:#142633;font:15px/1.45 system-ui,sans-serif}
+main{width:min(100%,1170px);margin:0 auto;padding:24px;display:grid;grid-template-columns:1fr 320px;gap:26px;align-items:center}
+canvas{display:block;width:100%;aspect-ratio:1;border:1px solid #c9d2d7;border-radius:20px;background:#fff}
+aside{display:grid;gap:15px}h1{font-size:30px;letter-spacing:-1px;margin:0}small{color:#60717b;font-weight:660;letter-spacing:.13em}p{margin:0;color:#435864}
+b{font-weight:680}.panel{padding:18px;background:white;border-radius:15px;border:1px solid #dfe5e8;display:grid;gap:11px}
+.flex{display:flex;align-items:center;justify-content:space-between;gap:10px}button{background:#e8eef2;border:none;color:#163244;border-radius:8px;font:600 14px system-ui;cursor:pointer;padding:9px 13px}button:hover{background:#cfdee6}button:active{transform:translateY(1px)}input{accent-color:#197575}input[type=range]{width:100%;margin:0}i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px}.red{background:#db322b}.black{background:#172029}#z{font-variant-numeric:tabular-nums;font-size:14px;color:#425962}#flow{font-weight:700;color:#11645d}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:12px;gap:14px}aside{gap:9px}h1{font-size:22px}canvas{width:min(100%,55vh);margin:auto}.panel{padding:12px;gap:7px}}
+</style>
+<main><canvas height=1800 width=1800></canvas>
+<aside><div><small>CREATOR 5 PRO　/　06D</small><h1>Смена головок</h1></div>
+<section class="panel">
+<div class="flex"><b id="num"></b><span id="z"></span></div>
+<input id="s" aria-label="Слой" type="range" min="1" max="385" value="1">
+<div class="flex"><button data-n="1">Старт</button><button data-n="96">Смена №97</button><button data-n="97">Только вал</button></div>
+<div class="flex"><button id="prev" aria-label="Назад">−</button><span id="flow"></span><button id="next" aria-label="Дальше">+</button></div>
+<label><input id="highlight" type="checkbox"> Выделить поддержки оранжевым</label>
+</section>
+<section class="panel">
+<div><b><i class="black"></i>T1 · Чёрный PLA</b><p>Обе планки с уголками</p></div>
+<div><b><i class="red"></i>T2 · Красный PLA</b><p>Две ручки, вал и упор под клей</p></div>
+</section>
+<p>Вид сверху. Передний край стола внизу. Справа внизу расположена башня очистки. Поддержки могут быть обоих цветов.</p>
+<p>Показаны линии экструзии выбранного слоя из отправленного файла. Фактический ход печати смотри на принтере.</p>
+</aside></main>
+<script>
+const data=/*DATA*/,get=id=>document.getElementById(id),s=get('s'),ctx=document.querySelector('canvas').getContext('2d')
+function draw(){
+ const [z,order,raw]=data[s.value-1]
+ get('num').textContent='Слой '+s.value+' / 385'
+ get('z').textContent='Z '+z.toFixed(2).replace('.',',')+' мм'
+ get('flow').textContent=order.map(t=>'T'+(t+1)).join(' → ')
+ ctx.setTransform(1800/256,0,0,-1800/256,0,1800)
+ ctx.clearRect(0,0,256,256);ctx.lineWidth=.12;ctx.strokeStyle='#dee5e9'
+ ctx.beginPath()
+ for(let n=0;n<256;n+=16){ctx.moveTo(n,0);ctx.lineTo(n,256);ctx.moveTo(0,n);ctx.lineTo(256,n)}
+ ctx.stroke();ctx.lineCap='round'
+ const a=new Uint16Array(Uint8Array.from(atob(raw),c=>c.charCodeAt(0)).buffer)
+ let last=-1
+ for(let j=0;j<a.length;j+=5){
+   const f=a[j]
+   if(f!=last){
+     if(last!=-1)ctx.stroke()
+     ctx.beginPath();ctx.lineWidth=(f>>4)/100;ctx.strokeStyle=(get('highlight').checked&&(f&2))?'#e98a10':(f&1)?'#db322b':'#172029'
+     ctx.globalAlpha=f&4?.56:1;last=f
+   }
+   ctx.moveTo(a[j+1]/100,a[j+2]/100);ctx.lineTo(a[j+3]/100,a[j+4]/100)
+ }
+ ctx.stroke();ctx.globalAlpha=1
+}
+s.oninput=get('highlight').onchange=draw
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{s.value=b.dataset.n;draw()})
+get('prev').onclick=()=>{s.stepDown();draw()};get('next').onclick=()=>{s.stepUp();draw()};draw()
+</script></html>

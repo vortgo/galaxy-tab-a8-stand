@@ -1,0 +1,14 @@
+B10 05S, 14 mm width, 3.10 mm body, insertion 12.00 mm. All distances in mm.
+Rear approach and top insertion @160, all 37 components incl. 25L, 210 poses clear up to 0.01 from seating.
+CAD with 05 overlap volume 0.0 gap 0.0
+CAD with 09 overlap volume 0.0 gap 3.3382
+Seated nearest part (except carriage) (0.030002593994140625, '02')
+Centered at height 120 gap 0.03 collision False
+Centered at height 140 gap 0.03 collision False
+Centered at height 160 gap 0.03 collision False
+Centered at height 172 gap 0.03 collision False
+Centered at height 173.19 gap 0.01 collision False
+Centered at height 173.21 gap 0.0 collision True
+Centered at height 176 gap 0.0 collision True
+Position samples at 120/140/160/172 by 0/15/30/45 degrees, no unintended overlaps.
+The shaft stays fully assembled. Nominal CAD geometry only. No play, friction, print errors or load in this path test.

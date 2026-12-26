@@ -1,0 +1,115 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B09 · Угловой захват</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbfaf7;color:#232c33;font:15px/1.45 system-ui,sans-serif}
+main{min-height:100dvh;display:grid;grid-template-columns:1fr clamp(330px,30vw,410px)}
+article{position:sticky;top:0;height:100dvh;overflow:hidden;background:radial-gradient(ellipse at 42% 34%,white,#edece7 74%,#e0dfd9)}
+canvas{height:100%;width:100%;position:absolute;inset:0;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+header,footer,.stage{position:absolute;left:4%;right:4%;display:flex;align-items:center;gap:12px}
+header{top:4%;pointer-events:none;color:#474b4c;font-weight:650;font-size:13px;letter-spacing:.08em}
+header b{font-size:21px;color:#262d2f}header i{height:6px;width:6px;background:#d55a20;border-radius:20px}
+footer{bottom:2%;justify-content:center;pointer-events:none;color:#6b6d6c;font-size:13px}
+aside{padding:25px;display:flex;flex-direction:column;justify-content:safe center;gap:16px;border-left:1px solid #d6d5d1}
+h1{font-size:28px;line-height:1.16;letter-spacing:-.8px;margin:6px 0 9px}.code{color:#ae4818;font-size:11px;letter-spacing:.12em;font-weight:750}
+p{margin:0;color:#50585b;font-size:14px}nav{display:flex;gap:5px}
+button{color:inherit;background:#ecebe6;border:0;border-radius:9px;padding:11px;flex:1;cursor:pointer;font:550 14px system-ui}
+button:hover{background:#e2ded6}button.on,#demo{background:#2b3336;color:white}button:disabled{opacity:.42;cursor:auto}
+.stage{bottom:7.8%;justify-content:center}.stage nav{background:#ffffffdf;padding:5px;border:1px solid #2222;border-radius:14px;box-shadow:0 6px 16px #2f25140b}
+.stage button{flex:none;padding:10px 15px}
+.box{padding:16px 0;border-block:1px solid #dddcd6}
+.row{display:flex;justify-content:space-between;font-weight:600;align-items:center}output{color:#af4916;font-weight:700;font-size:18px}
+input{accent-color:#c3531b}input[type=range]{width:100%;margin:16px 0 4px;cursor:pointer}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:#6b7172}
+#title{font-weight:700;font-size:16px;margin:10px 0 4px}#caption{min-height:63px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}
+.stats div{background:#eeefea;border-radius:9px;padding:10px 11px;font-size:12px;color:#505456}
+.stats b{display:block;color:#222d35;font-size:21px}#demo{flex:2}#demo:before{content:'▶';color:#ff914d;margin-right:8px}
+#demo.running:before{content:'Ⅱ'}small{color:#6b6d6c;font-size:13px}
+@media(max-height:820px){aside{gap:11px;padding:19px 24px}.box{padding-block:11px}}
+@media(max-width:770px){main{grid-template-columns:1fr}article{position:relative;height:51dvh;min-height:346px}
+footer{display:none}.stage{bottom:3%}.stage button{padding:8px 11px;font-size:12px}aside{padding:19px 22px;gap:12px}h1{font-size:24px}}
+</style>
+<main><article><canvas></canvas><header><b>B09</b><i></i>GALAXY TAB A8</header>
+<div class="stage"><nav id="view"><button>Спереди</button><button class="on">Сзади</button><button>Сбоку</button><button>Замок</button></nav></div>
+<footer id="msg">Подготовка модели…</footer></article>
+<aside>
+<section><div class="code">SM-X205　/　ЭСКИЗ МЕХАНИЗМА</div><h1>Угловой захват</h1>
+<p>Две пары уголков связаны рычагами. Отдельная защёлка удерживает рамку после поворота.</p></section>
+<section class="box">
+<div class="row"><label for="S">Установка</label><output id="outS">100%</output></div>
+<input id="S" type="range" min="0" max="100" step="1" value="100"><div class="ends"><span>Открыто</span><span>Зафиксировано</span></div>
+<div id="title"></div><p id="caption"></p>
+<nav><button id="demo">Показать работу</button><button id="reset">Сбросить</button></nav></section>
+<section><div class="row"><label for="Q">Поворот экрана</label><output id="outQ"></output></div>
+<input id="Q" type="range" min="0" max="90" value="0"><div class="ends"><span>Альбомный</span><span>Книжный</span></div>
+<div class="row" style="margin-top:12px"><label for="T">Наклон от вертикали</label><output id="outT"></output></div>
+<input id="T" type="range" min="0" max="45" value="0" step="5">
+<div class="stats"><div>Вдоль хода опор<b id="load">4,98 Н</b></div><div>Защёлка<b id="lock">Закрыта</b></div></div>
+<p id="info"></p></section>
+<label><input id="show" type="checkbox" checked> Показать планшет</label>
+<small>Кинематическая схема. Возврат защёлки и крепление к стойке требуют проработки. Прочность ещё не проверена.</small>
+</aside></main>
+<script>
+/*webgl*/
+const rad=Math.PI/180,clamp=x=>Math.max(0,Math.min(x,1));
+let S=100,Q=0,T=0,yaw=-2.83,pitch=.19,zoom=1,view=1,draw,playing=false,anim;
+function sync(){
+ const step=S<18?0:S<42?1:S<53?2:S<86?3:S<100?4:5;
+ const labels=[['1　Подведи планшет','Держи верхнюю кромку чуть ближе к себе. Оба нижних угла должны войти в направляющие.'],['2　Посади на нижние опоры','Сохраняй небольшой наклон, пока нижняя кромка не окажется под губками.'],['3　Прижми спинку','Выровняй планшет в рамке. Теперь его можно опускать вместе с нижними уголками.'],['4　Закрой верхние захваты','Нижние опоры проходят вниз 6 мм. Рычаги опускают верхние уголки на 18 мм.'],['5　Запри ползун','Фиксатор входит в прорезь правого ползуна. Срабатывание показано условно.'],['6　Можно повернуть','Поверни экран на 90° и проследи, как меняется нагрузка на нижние опоры. Защёлка остаётся закрытой.']];
+ $('title').textContent=labels[step][0];$('caption').textContent=labels[step][1];
+ for(const [k,v] of [['S',S],['T',T],['Q',Q]]){$(k).value=v;$('out'+k).textContent=Math.round(v)+(k=='S'?'%':'°')}
+ $('Q').disabled=S<100;
+ const F=.508*9.81*Math.cos(T*rad)*Math.cos(Q*rad);
+ $('load').textContent=F.toFixed(2).replace('.',',')+' Н';
+ $('lock').textContent=S==100?'Закрыта':S>86?'В движении':'Открыта';
+ $('info').textContent=Q>=89?'Вес теперь приходится на боковые упоры. Закрытое положение сохраняет механическая защёлка.':'Показана составляющая веса вдоль направляющих для планшета в рамке. Трение и работа рычагов в расчёт не входят.';
+ draw()
+}
+async function start(){
+/*setup*/
+ draw=()=>{
+   const px=Math.min(devicePixelRatio,2),w=Math.round(canvas.clientWidth*px),h=Math.round(canvas.clientHeight*px);
+   if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+   const part=(a,b)=>clamp((S-a)/(b-a)),opening=1-part(53,86),unlock=1-part(86,100);
+   const phi=(1-part(42,53))*6*rad,rise=1.2*(1-part(42,53))+12.3*(1-part(18,42)),away=30*(1-part(0,18));
+   const link=Math.asin((6*opening-3)/12),s=zoom*(view===3?Math.min(w/92,h/82):Math.min(w/158,h/(133+44*Math.sin(Q*rad))));
+   const cen=view===3?[39*Math.cos(Q*rad),0,-39*Math.sin(Q*rad)]:[0,0,4];
+   gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform2f(u.ratio,s/w,s/h);
+   gl.uniform2f(u.orbit,yaw,pitch);gl.uniform3fv(u.center,cen);gl.uniform1f(u.turn,-Q*rad);gl.uniform1f(u.angle,(90-T)*rad);
+   for(const o of obj){
+    if(o.tablet&&!$('show').checked)continue;
+    const k=o.group==='left'?-1:o.group==='right'?1:0;
+    gl.uniform1f(u.swivel,k*link);gl.uniform1f(u.axis,k*44);gl.uniform1f(u.tip,o.tablet?phi:0);
+    gl.uniform3f(u.moveBy,o.group==='lock'?-6*unlock:0,o.group==='low'?6*opening:o.group==='high'?18*opening:o.tablet?6*opening+rise:0,o.tablet?away:0);
+    gl.uniform3fv(u.base,o.color);gl.uniform1i(u.screen,+(o.name=='display'));
+    gl.bindBuffer(gl.ARRAY_BUFFER,o.buf);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);gl.drawArrays(gl.TRIANGLES,0,o.n);
+   }
+ };
+ const stages=[[.05,.08],[-2.83,.19],[-1.28,.13],[-2.94,.13]];
+ function camera(i){view=i;zoom=1;[yaw,pitch]=stages[i];[...$('view').children].forEach((el,j)=>el.classList.toggle('on',i===j));sync()}
+ function stop(){playing=false;cancelAnimationFrame(anim);$('demo').textContent='Показать работу';$('demo').classList.remove('running')}
+ function show(){
+  if(playing){stop();return}
+  playing=true;S=0;Q=0;$('demo').textContent='Остановить';$('demo').classList.add('running');
+  let start=performance.now();
+  function tick(time){
+   let t=Math.max(0,time-start);
+   S=Math.min(100,t/62);Q=90*(.5-.5*Math.cos(Math.PI*clamp((t-6850)/2000)));sync();
+   if(t<8900)anim=requestAnimationFrame(tick);else stop()
+  }anim=requestAnimationFrame(tick)
+ }
+ $('demo').onclick=show;$('reset').onclick=()=>{stop();S=100;T=Q=0;$('show').checked=true;camera(1)};
+ $('S').oninput=e=>{stop();S=+e.target.value;Q=0;sync()};
+ $('T').oninput=e=>{T=+e.target.value;sync()};$('Q').oninput=e=>{stop();Q=+e.target.value;sync()};
+ $('show').onchange=draw;
+ [...$('view').children].forEach((e,i)=>e.onclick=()=>camera(i));
+ canvas.onpointerdown=e=>{
+  canvas.setPointerCapture(e.pointerId);let x=e.clientX,y=e.clientY;
+  canvas.onpointermove=m=>{yaw+=(m.clientX-x)*.009;pitch=Math.max(-1.55,Math.min(1.55,pitch+(m.clientY-y)*.008));x=m.clientX;y=m.clientY;draw()};
+  canvas.onlostpointercapture=()=>canvas.onpointermove=null;
+ };
+ canvas.onwheel=e=>{e.preventDefault();zoom=Math.max(.55,Math.min(3.8,zoom*Math.exp(-e.deltaY*.001)));draw()};
+ window.onresize=draw;camera(1);$('msg').textContent='Мышь — обзор　·　Колесо — масштаб';
+}
+start().catch(e=>{console.error(e);$('msg').textContent='Для просмотра нужен WebGL 2.'});
+</script></html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B10 · Вкладыш каретки 05S</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192f3d;background:#edf2f2;font:15px/1.45 system-ui,sans-serif;--teal:#086c60;--red:#cf3b28;--bd:#d9e2e5}
+main{width:min(1460px,100%);margin:0 auto;padding:24px 3vw 32px}
+header,.keys,.controls,.head,nav,.footer,.caption{display:flex;align-items:center;gap:12px}
+header{margin-bottom:20px;gap:16px}
+.logo{border-radius:13px;font-size:20px;font-weight:800;letter-spacing:-.8px;background:var(--teal);color:white;padding:13px}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,2.1vw,34px);line-height:1.2;letter-spacing:-.85px}
+.eyebrow{font-size:11px;color:var(--teal);text-transform:uppercase;letter-spacing:1.6px;font-weight:750;margin-bottom:4px}
+.keys{margin-left:auto;color:#344958;font-size:14px;gap:24px}
+.keys b{font-size:17px;color:var(--red)}
+.dot{width:11px;height:11px;background:#d83824;border-radius:50%;display:inline-block;margin-right:6px}
+.lanes{display:grid;grid-template-columns:1.24fr 1fr;gap:16px}
+section{min-width:0;background:#fff;border:1px solid var(--bd);border-radius:18px;overflow:hidden}
+.model{position:relative;display:flex;flex-direction:column;background:#fff}
+#world{position:relative;flex:1;background:radial-gradient(ellipse at 42% 42%,#fff,#f3f6f7 67%,#dfe8eb);min-height:410px;overflow:hidden}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+nav{position:absolute;top:15px;left:15px;gap:3px;background:white;padding:4px;box-shadow:0 2px 6px #19314a17;border-radius:12px}
+button,input{font:inherit;cursor:pointer;touch-action:manipulation;accent-color:var(--teal)}
+button{border:0;border-radius:9px;font-size:13px;font-weight:650;padding:9px 13px;background:#eef3f4;color:#405865}
+button:hover{background:#dce7e8}
+nav button{background:white}
+button.sel{background:#213845;color:white}
+#reset{font-size:22px;line-height:1;position:absolute;right:15px;top:15px;padding:10px 12px;color:#25404c;background:white}
+#tags{position:absolute;width:100%;height:100%;pointer-events:none}
+#tags svg{width:100%;height:100%;position:absolute;left:0;top:0}
+.label{font-size:13px;font-weight:670;position:absolute;white-space:nowrap;transform:translate(-50%,-50%);background:#fffffff7;padding:7px 12px;border-radius:8px;box-shadow:0 2px 5px #19384216}
+.label.r{color:#b53221}
+.caption{position:absolute;bottom:15px;left:15px;max-width:90%;background:#fffffff1;border:1px solid #dae2e3;color:#4a6070;font-size:12px;font-weight:600;line-height:1.3;border-radius:8px;padding:8px 11px}
+.controls{padding:14px 18px;border-top:1px solid var(--bd)}
+#play{background:var(--teal);color:white;min-width:148px;padding:12px 10px}
+#progress{width:100%;min-width:0;flex:1}
+#limit{white-space:nowrap}
+#side{padding:22px 24px 16px;display:flex;flex-direction:column}
+.head{justify-content:space-between}
+h2{font-size:20px;letter-spacing:-.45px}
+#status{background:#ecf6f2;color:#17675e;padding:5px 9px;border-radius:8px;font-size:12px;font-weight:650}
+#section{width:100%;margin:auto;display:block;max-height:47vh;min-height:290px}
+#section text{font:600 13px system-ui;fill:#203847}
+#section text.dim{font-size:11.5px;fill:#566e7b;font-weight:540}
+#section .lead{fill:none;stroke:#56717d;stroke-width:1.25}
+#section .white{fill:white}
+#section .red{fill:#bb341e}
+.metrics{border-top:1px solid var(--bd);padding-top:14px;display:grid;grid-template-columns:1fr 1fr 1fr}
+.metrics span{font-size:12px;color:#516775;display:block}
+.metrics strong{font-size:clamp(17px,1.52vw,23px);font-weight:680;letter-spacing:-.55px}
+.footer{margin-top:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;align-items:start;padding:19px 4px}
+.item{display:grid;grid-template-columns:32px 1fr;align-items:start;gap:12px;padding:0 20px}
+.item+.item{border-left:1px solid var(--bd)}
+.num{font-size:14px;font-weight:700;display:grid;place-items:center;border-radius:50%;background:#e2f2ed;color:var(--teal);width:32px;height:32px}
+.item b{font-size:15px;display:block;margin-bottom:4px}
+.item p{font-size:13px;line-height:1.5;color:#3e5561}
+.note{font-size:13px;margin:14px 3px 0;color:#405862}
+.note b{color:#9e371f}
+@media(min-height:910px) and (min-width:901px){#world{min-height:520px}}
+@media(max-width:980px){main{padding:16px 14px}.keys{gap:9px}.keys span:last-child{display:none}.controls{gap:7px;padding:10px}#play{min-width:120px}.item{padding:0 12px;gap:6px}#side{padding:16px}.lanes{gap:10px}}
+@media(max-width:800px){.lanes{grid-template-columns:1fr}.footer{grid-template-columns:1fr;gap:14px}#world{min-height:clamp(332px,55vh,600px)}#section{min-height:0;max-height:460px}main{padding:12px 8px}header{gap:10px;margin-bottom:12px}.logo{padding:10px}.keys{display:none}.item+.item{border:0}h1{font-size:21px}nav button{font-size:12px;padding:8px}.label{font-size:11px;padding:5px 7px}.metrics span{font-size:11px}.eyebrow{font-size:10px}#limit,#play{padding:10px 7px;font-size:12px}#reset{right:10px;top:10px}nav{top:10px;left:10px}.caption{font-size:11px}h2{font-size:17px}}
+</style></head>
+<body><main>
+<header><span class="logo">B10</span><div><div class="eyebrow">Каретка 05　/　Примерка</div><h1>Вкладыш с язычком · 05S</h1></div>
+<div class="keys"><span><i class="dot"></i><b>PLA · T2</b></span><span>1,81 г　/　11 мин 24 с</span></div></header>
+<div class="lanes">
+<section class="model"><div id="world"><canvas></canvas><div id="tags"></div>
+<nav><button data-mode="0" class="sel">На стойке</button><button data-mode="1">Вкладыш</button><button data-mode="2">Под клей</button></nav>
+<button id="reset" title="Исходный ракурс" aria-label="Вернуть ракурс">↺</button>
+<div class="caption" id="caption"></div></div>
+<div class="controls"><button id="play">▶　Как вставить</button><input id="progress" type="range" min="0" max="1000" value="1000" aria-label="Положение вкладыша"><button id="limit">Упор ↑</button></div>
+</section>
+<section id="side">
+<div class="head"><h2>Разрез сбоку</h2><span id="status">Высота 160 мм</span></div>
+<svg id="section" viewBox="0 0 442 343" xmlns="http://www.w3.org/2000/svg" aria-label="Точное сечение стойки, вкладыша и задней стенки каретки">
+<defs>
+<pattern id="lines" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><rect width="7" height="7" fill="#627989"/><rect width="1" height="7" fill="#748c9a"/></pattern>
+<clipPath id="crop"><rect x="4" y="12" width="435" height="320" rx="8"/></clipPath></defs>
+<g clip-path="url(#crop)">
+ <g transform="translate(-152.76 235) scale(8.6 -8.6)" stroke-linejoin="round" stroke-width=".08" fill-rule="evenodd">
+ <path id="rail" stroke="#1b2c37" fill="#283f51"/>
+ <path id="wall" stroke="#405966" fill="#6a8291"/>
+ <path id="pin" stroke="#425968" fill="#b9c9d0"/>
+ <path id="shoe" fill="#ed4932" stroke="#b92818"/>
+ </g>
+ <path id="step" class="lead"/>
+ <circle id="point" r="3.4" fill="#07685d" stroke="#fff"/>
+</g>
+<text class="white" x="30" y="103">Стойка</text>
+<text x="231" y="31" id="stepLabel">Ступенька стойки</text>
+<text x="231" y="48" class="dim" id="stepText">Ограничивает подъём</text>
+<g id="installed">
+ <path d="M288 161 L324 111 H345" class="lead"/><circle cx="288" cy="161" r="3" fill="white"/>
+ <text x="321" y="101" class="red">Язычок</text>
+ <path d="M176 245 L309 239 H329" stroke="white" stroke-width="3" fill="none"/>
+ <path d="M176 245 L309 239 H329" class="lead"/><circle cx="176" cy="245" r="3.1" fill="#fff"/>
+ <text x="333" y="237" class="red">Вкладыш</text><text x="333" y="254" class="dim">3,10 мм</text>
+ <path d="M265 274 L302 304 H329" class="lead"/><circle cx="265" cy="274" r="3.1" fill="#fff"/>
+ <text x="333" y="308">Каретка</text>
+</g>
+</svg>
+<div class="metrics"><div><strong>3,10 мм</strong><span>Толщина</span></div><div><strong>14 мм</strong><span>Ширина</span></div><div><strong>12 мм</strong><span>Глубина посадки</span></div></div>
+</section></div>
+<section class="footer">
+<div class="item"><span class="num">1</span><div><b>Заведи сверху</b><p>Поставь каретку на 160 мм или ниже. С тыла заведи узкий конец под ступеньку стойки. Опусти в щель до посадки язычка.</p></div></div>
+<div class="item"><span class="num">2</span><div><b>Подгони насухо</b><p>В зазоре 3,15 мм остаётся всего 0,05 мм. Если ход тугой, вынь вкладыш и понемногу шлифуй широкую плоскость со стороны стойки.</p></div></div>
+<div class="item"><span class="num">3</span><div><b>Приклей к каретке</b><p>Только после проверки хода без планшета. Клей нанеси в углубление снизу язычка, вдали от стойки, зубьев и скользящих поверхностей.</p></div></div>
+</section>
+<p class="note"><b>Верхняя рабочая отметка — 172 мм.</b> В модели ступенька касается вкладыша при 173,2 мм. Не дожимай ручкой до упора. Проверка прочности под нагрузкой ещё не проводилась.</p>
+</main><script>/*THREE*/</script><script>/*ORBIT*/</script><script>const data=/*PARTS*/{};</script><script>/*MAIN*/</script></body></html>

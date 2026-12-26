@@ -1,0 +1,6 @@
+B10_05B1_0468_PLA2 · T2 red PLA · no brim, skirt or supports, first and subsequent layers 0.20 mm.
+T2 220/210, bed 60, P101 and P2 off. Filament g [0.0, 0.77, 0.0, 0.0]
+Time ['; estimated printing time (normal mode) = 4m 56s']
+B04 X=66 mm, Y=128 mm, Z=[0.2, 0.4].
+B06 X=128 mm, Y=128 mm, Z=[0.2, 0.4, 0.6].
+B08 X=190 mm, Y=128 mm, Z=[0.2, 0.4, 0.6, 0.8].

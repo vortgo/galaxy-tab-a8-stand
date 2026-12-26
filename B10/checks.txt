@@ -1,0 +1,84 @@
+B10 | PLA, 0.4 mm, dry slicing 256 x 256 x 256 mm.
+Model and toolpath checks only. Physical fit and strength unverified.
+--------- checks ---------
+36 STL and 12 samples: one connected watertight solid, on bed, positive volume
+Intersections with approximate device control zones set()
+Approximate print masses, supports INCLUDED in totals. CoM based on uniform distribution within each part.
+g 599.0000000000001
+payload 0 g; projections min/max [  3.31 -17.13  74.71] [  4.33  -8.25 127.07]
+payload 508 g; projections min/max [  1.79 -36.06  95.67] [  2.34 -20.58 173.81]
+tablet centroid range [  0.   -58.38 120.39] [  0.   -35.11 228.92]
+base ground y [-87.15,59.15], x [-67.15,67.15], rounded corners.
+STEP solids 36
+05 06 contact volume mm3 0.0
+STEP read back and STL collisions OK
+
+--------- travel ---------
+Empty guide at installation 49 OK
+Bayonet twist 61 OK
+Upper rail from above 91 OK
+Lower rail from below 91 OK
+Links from rear 41 OK
+Cover from right 77 OK
+Upper pinion from right 73 OK
+Axle at height 160 83 OK
+Install fork before cover 81 OK
+Lower gear through front 85 OK
+Slide over rack without lower gear + lower stop 103 OK
+Tablet insertion 154 OK
+Closing stroke 101 OK
+Lever stroke 101 OK
+Tab released, hook end clearance 101 OK
+Closed and ready detents 2 OK
+Detents resist 1.8 mm 2 OK
+Set height 401 OK
+Rack mesh over one pitch 101 OK
+Travel stops 2 OK
+Set tilt 181 OK
+Stops on sector 2 OK
+Lower knob 63 OK
+Upper knob 30 OK
+Rotation indexing 160 OK
+Rotate 920 OK
+Locked settings 350 OK
+Portrait lock 2 OK
+Total 3508 failed 0
+
+--------- locks ---------
+Keys 04 08 10 12 16 20 shoulders 3.16 window 2.68 compression 0.48 remaining slot 0.22
+Keys 30 33 shoulders 3.16 window 2.76 compression 0.4 remaining slot 0.3
+Keys 36 shoulders 2.812 window 2.48 compression 0.332 remaining slot 0.291
+Keys 24 shoulders 3.82 window 3.44 compression 0.38 remaining slot 0.38
+pin 24 squeezed max radius 1.645 bore 1.72
+Tab bending, endpoint 0 hits: 0 []
+Tab bending, endpoint 1 hits: 0 []
+Install pin 23 69 OK
+Slide pivot axle in from right 90 OK
+Slide lower pin from left 61 OK
+Slide upper pin from left 61 OK
+Release upper knob w/o safety 91 OK
+Release lower knob w/o safety 81 OK
+Safety blocks lower dial 1 OK
+Safety blocks upper dial 1 OK
+
+--------- plates ---------
+00_Fit 12 OK
+01_Base 2 OK
+02_Transmission 11 OK
+03_Carrier 8 OK
+04_Upper 1 OK
+05_Lower 1 OK
+06_Locks 13 OK
+
+--------- slice ---------
+{'plate': '00_Fit', 'volume_cm3': 37.72, 'grams': 46.8, 'height_mm': 45.8, 'warnings': [], 'message': '', 'objects': 12}
+{'plate': '01_Base', 'volume_cm3': 196.67, 'grams': 243.9, 'height_mm': 34.0, 'warnings': [], 'message': '', 'objects': 2}
+{'plate': '02_Transmission', 'volume_cm3': 165.09, 'grams': 204.7, 'height_mm': 79.0, 'warnings': [], 'message': '', 'objects': 11}
+{'plate': '03_Carrier', 'volume_cm3': 58.36, 'grams': 72.4, 'height_mm': 18.8, 'warnings': [], 'message': '', 'objects': 8}
+{'plate': '04_Upper', 'volume_cm3': 27.13, 'grams': 33.6, 'height_mm': 18.4, 'warnings': [], 'message': '', 'objects': 1}
+{'plate': '05_Lower', 'volume_cm3': 26.39, 'grams': 32.7, 'height_mm': 19.2, 'warnings': [], 'message': '', 'objects': 1}
+{'plate': '06_Locks', 'volume_cm3': 9.4, 'grams': 11.7, 'height_mm': 52.4, 'warnings': [], 'message': '', 'objects': 13}
+totals 599.0
+
+--------- browser ---------
+WebGL 0 errors []

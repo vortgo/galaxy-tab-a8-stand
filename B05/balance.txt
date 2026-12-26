@@ -1,0 +1,10 @@
+B03 / B04 / B05 overhead mass in g, model only: [850.0, 846.1, 811.5]
+B05 350 g vs B03 180g {'worst_horizontal': 0.9981, 'worst_press': 0.9742, 'min_press_N': 3.161, 'required_plate_g': 388}
+B05 350 g vs B04 350g {'worst_horizontal': 0.9627, 'worst_press': 0.9627, 'min_press_N': 3.161, 'required_plate_g': 408}
+B05 365 g vs B03 180g {'worst_horizontal': 1.0081, 'worst_press': 0.9844, 'min_press_N': 3.195, 'required_plate_g': 388}
+B05 365 g vs B04 350g {'worst_horizontal': 0.9724, 'worst_press': 0.9724, 'min_press_N': 3.195, 'required_plate_g': 408}
+B05 375 g vs B03 180g {'worst_horizontal': 1.0148, 'worst_press': 0.9912, 'min_press_N': 3.218, 'required_plate_g': 388}
+B05 375 g vs B04 350g {'worst_horizontal': 0.9788, 'worst_press': 0.9788, 'min_press_N': 3.218, 'required_plate_g': 408}
+B05 rotating parts, nominal g 111.9 alternative g 156.9
+B05 +45 g in rotating parts vs B04 {'worst_horizontal': 1.0057, 'worst_press': 1.0057, 'min_press_N': 3.3, 'required_plate_g': 342}
+B05 +45 g in rotating parts vs B03 {'worst_horizontal': 1.0433, 'worst_press': 1.0177, 'min_press_N': 3.3, 'required_plate_g': 324}

@@ -1,0 +1,65 @@
+[
+  {
+    "plate": "00_Fit",
+    "volume_cm3": 37.72,
+    "grams": 46.8,
+    "height_mm": 45.8,
+    "warnings": [],
+    "message": "",
+    "objects": 12
+  },
+  {
+    "plate": "01_Base",
+    "volume_cm3": 196.67,
+    "grams": 243.9,
+    "height_mm": 34.0,
+    "warnings": [],
+    "message": "",
+    "objects": 2
+  },
+  {
+    "plate": "02_Transmission",
+    "volume_cm3": 165.09,
+    "grams": 204.7,
+    "height_mm": 79.0,
+    "warnings": [],
+    "message": "",
+    "objects": 11
+  },
+  {
+    "plate": "03_Carrier",
+    "volume_cm3": 58.36,
+    "grams": 72.4,
+    "height_mm": 18.8,
+    "warnings": [],
+    "message": "",
+    "objects": 8
+  },
+  {
+    "plate": "04_Upper",
+    "volume_cm3": 27.13,
+    "grams": 33.6,
+    "height_mm": 18.4,
+    "warnings": [],
+    "message": "",
+    "objects": 1
+  },
+  {
+    "plate": "05_Lower",
+    "volume_cm3": 26.39,
+    "grams": 32.7,
+    "height_mm": 19.2,
+    "warnings": [],
+    "message": "",
+    "objects": 1
+  },
+  {
+    "plate": "06_Locks",
+    "volume_cm3": 9.4,
+    "grams": 11.7,
+    "height_mm": 52.4,
+    "warnings": [],
+    "message": "",
+    "objects": 13
+  }
+]

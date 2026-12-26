@@ -1,0 +1,9 @@
+rack / lift 401 {}
+tilt gears 151 {}
+tilt lock 21 {}
+height lock 63 {}
+carriage vs rail 81 {}
+turn and tilt vs post 262 {}
+dial spacing 147 {}
+upper shaft and sector 31 {}
+issues 0

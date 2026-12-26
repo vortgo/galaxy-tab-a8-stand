@@ -1,0 +1,44 @@
+{
+  "B04": {
+    "0": {
+      "horizontal": 133.38,
+      "part": "liftDial"
+    },
+    "10": {
+      "horizontal": 132.51,
+      "part": "liftDial"
+    },
+    "30": {
+      "horizontal": 125.74,
+      "part": "liftDial"
+    },
+    "carrier_cm3": 262.25,
+    "mechanism_cm3": 385.24
+  },
+  "B05": {
+    "0": {
+      "horizontal": 112.45,
+      "part": "upper_bridge"
+    },
+    "10": {
+      "horizontal": 111.63,
+      "part": "upper_bridge"
+    },
+    "30": {
+      "horizontal": 105.22,
+      "part": "upper_bridge"
+    },
+    "carrier_cm3": 215.77,
+    "mechanism_cm3": 336.34
+  }
+}
+rack and pinion 401 {}
+carriage and rail 81 {}
+tablet and head vs drive and rail 488 {}
+rotation of carrier in fork 91 {}
+key insertion 34 {}
+lock 63 {}
+diametric clearance of handwheels 147 {}
+pinion travel 81 {}
+holder and case 1 {}
+contacts to review 0

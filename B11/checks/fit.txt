@@ -1,0 +1,21 @@
+from top 160 blocked False
+from top 180 blocked True
+from top 200 blocked True
+from top 215 blocked True
+from top 230 blocked True
+from top 240 blocked True
+foot end, then operating stroke, x delta 0 821 samples min clearance 0.0500030517578125
+foot end, then operating stroke, x delta -0.25 821 samples min clearance 0.05000038146972585
+foot end, then operating stroke, x delta 0.25 821 samples min clearance 0.05000000000000071
+upper limit 173.19 collision False
+upper limit 173.21 collision True
+lower retainer 119 0.0
+lower retainer 120 0.5451098656100039
+lower retainer 172 0.6500015258789062
+stock carriage+post back gap 3.1499999999999986 B11 0.04999999999999716 lateral gap before 1.1999999999999993 after 0.6000000000000014
+Existing unmodified B10 post blocks entry as expected
+baseline set()
+locked positions []
+turn []
+lift []
+OK

@@ -1,0 +1,22 @@
+B03 0 0 mm / shift along desk 0.0
+frame vs pedestal and drives 488 {}
+gear vs rack 101 {}
+gears of tilt 31 {}
+min landscape minimum z 34.9 difference from base top 22.9
+min portrait minimum z 20.45 difference from base top 8.45
+turn minimum z 21.13 difference from base top 9.13
+B03 5 11 mm / shift along desk 6.97
+frame vs pedestal and drives 488 {}
+gear vs rack 101 {}
+gears of tilt 31 {}
+min landscape minimum z 35.05 difference from base top 23.05
+min portrait minimum z 20.5 difference from base top 8.5
+turn minimum z 21.09 difference from base top 9.09
+B03 8 18 mm / shift along desk 11.13
+frame vs pedestal and drives 488 {}
+gear vs rack 101 {}
+gears of tilt 31 {}
+min landscape minimum z 35.29 difference from base top 23.29
+min portrait minimum z 20.57 difference from base top 8.57
+turn minimum z 21.01 difference from base top 9.01
+sampled contact issues 0

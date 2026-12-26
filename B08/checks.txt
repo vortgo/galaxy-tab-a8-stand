@@ -1,0 +1,25 @@
+B07 cm3 106.01 extents [255.1 170.2  21.3]
+Bezel overlap area, mm2, section z8.2 367.7
+Z over base (landscape, vertical, turn) mm: [19.29, 4.57, 4.71]
+B08 cm3 106.8 extents [253.7  168.2   27.45]
+Bezel overlap area, mm2, section z8.2 112.6
+Z over base (landscape, vertical, turn) mm: [20.29, 5.27, 11.55]
+Mass excluding plate 845.1 844.6
+balance vs B07 {'worst_horizontal': 0.9919, 'worst_press': 0.997, 'min_press_N': 3.236, 'required_plate_g': 360}
+Skin and camera 1 {}
+Frame vs turntable 91 {}
+Key 1 {}
+Slider, both positions 49 {}
+Device insertion 95 {}
+Cam 180 deg 362 {}
+Axle insert before jaw 92 {}
+Keeper and axle 1 {}
+Angular drive, whole range 451 {}
+Tilt indexing 30 {}
+Key travel 220 {}
+Full bayonet arc 361 {}
+Frame vs stand 3430 {}
+Control zones, closed 1 {}
+Expected obstructions present. 3 negative controls
+Axial withdrawal blocked with both keepers installed
+Unexpected contact pairs 0

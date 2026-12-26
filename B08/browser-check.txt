@@ -1,0 +1,6 @@
+variant 0 max 30
+variant 1 max 45
+Installed again {'T': 45, 'H': 160, 'Q': 0, 'K': 0, 'pT': 0, 'pH': 0, 'S': 0}
+portrait {'T': 45, 'H': 148, 'Q': 90, 'K': 0, 'pT': 0, 'pH': 3.2, 'S': 50}
+drag {'T': 10, 'H': 184, 'Q': 0, 'K': 0, 'pT': 0, 'pH': 0, 'S': 0}
+errors []

@@ -1,0 +1,17 @@
+B10, 05B1 flat right shim. Width 8, length 42, thickness .60. Millimetres.
+carriage flat at x -11.1 surface 926.73
+rail flat at x -10.5 surface 2551.57
+carriage flat at x 11.1 surface 903.92
+rail flat at x 10.5 surface 2667.07
+CAD side clearance 22.20 - 21.00 = 1.20 total before insert
+Continuous contact area 335.51 of 335.51
+Nearest neighbour except contact surfaces (3.4500001907348636, '06')
+Thickness 0.4 distance to laterally centred post 0.4 each side, height samples 120..172.
+Entry from above at 160, 37 assembly components plus 05S2, 137 positions with 0.02 offset. Minimum distance 0.02
+Thickness 0.6 distance to laterally centred post 0.3 each side, height samples 120..172.
+Entry from above at 160, 37 assembly components plus 05S2, 137 positions with 0.02 offset. Minimum distance 0.02
+Thickness 0.8 distance to laterally centred post 0.2 each side, height samples 120..172.
+Entry from above at 160, 37 assembly components plus 05S2, 137 positions with 0.02 offset. Minimum distance 0.02
+Thickness 1.0 distance to laterally centred post 0.1 each side, height samples 120..172.
+Entry from above at 160, 37 assembly components plus 05S2, 137 positions with 0.02 offset. Minimum distance 0.02
+Checks refer only to insert clearance. Post laterally centred in remaining space. No tolerances, glue, deformation or device load assumed.

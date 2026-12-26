@@ -1,0 +1,20 @@
+B06 at 0.85 g/cm3 835.1 g {'worst_horizontal': 1.0, 'worst_press': 1.0, 'min_press_N': 3.206, 'required_plate_g': 351}
+B07 -3.0 mm 826.3 g {'worst_horizontal': 0.9234, 'worst_press': 1.0316, 'min_press_N': 3.318, 'required_plate_g': 417}
+B07 -2.5 mm 826.3 g {'worst_horizontal': 0.9301, 'worst_press': 1.0278, 'min_press_N': 3.305, 'required_plate_g': 411}
+B07 -2.0 mm 826.3 g {'worst_horizontal': 0.9367, 'worst_press': 1.0241, 'min_press_N': 3.292, 'required_plate_g': 405}
+B07 -1.5 mm 826.3 g {'worst_horizontal': 0.9433, 'worst_press': 1.0204, 'min_press_N': 3.279, 'required_plate_g': 400}
+B07 -1.0 mm 826.3 g {'worst_horizontal': 0.95, 'worst_press': 1.0166, 'min_press_N': 3.266, 'required_plate_g': 394}
+B07 -0.5 mm 826.3 g {'worst_horizontal': 0.9566, 'worst_press': 1.0129, 'min_press_N': 3.253, 'required_plate_g': 388}
+B07 0.0 mm 826.3 g {'worst_horizontal': 0.9632, 'worst_press': 1.0092, 'min_press_N': 3.24, 'required_plate_g': 383}
+B07 0.5 mm 826.3 g {'worst_horizontal': 0.9699, 'worst_press': 1.0036, 'min_press_N': 3.227, 'required_plate_g': 377}
+B07 1.0 mm 826.3 g {'worst_horizontal': 0.9765, 'worst_press': 0.998, 'min_press_N': 3.214, 'required_plate_g': 371}
+B07 1.5 mm 826.3 g {'worst_horizontal': 0.9831, 'worst_press': 0.9923, 'min_press_N': 3.201, 'required_plate_g': 366}
+B07 2.0 mm 826.3 g {'worst_horizontal': 0.9898, 'worst_press': 0.9867, 'min_press_N': 3.189, 'required_plate_g': 370}
+B07 2.5 mm 826.3 g {'worst_horizontal': 0.9899, 'worst_press': 0.9811, 'min_press_N': 3.176, 'required_plate_g': 379}
+B07 3.0 mm 826.3 g {'worst_horizontal': 0.9857, 'worst_press': 0.9755, 'min_press_N': 3.163, 'required_plate_g': 387}
+B07 3.5 mm 826.3 g {'worst_horizontal': 0.9815, 'worst_press': 0.9699, 'min_press_N': 3.15, 'required_plate_g': 395}
+Proposed offset 1.75 rho 0.709 g/cm3 773.5 g {'worst_horizontal': 0.9296, 'worst_press': 0.9518, 'min_press_N': 3.078, 'required_plate_g': 422}
+Proposed offset 1.75 rho 0.85 g/cm3 826.3 g {'worst_horizontal': 0.9865, 'worst_press': 0.9895, 'min_press_N': 3.195, 'required_plate_g': 366}
+Proposed offset 1.75 rho 0.87 g/cm3 833.8 g {'worst_horizontal': 0.9945, 'worst_press': 0.9948, 'min_press_N': 3.212, 'required_plate_g': 358}
+Proposed offset 1.75 rho 0.88 g/cm3 837.6 g {'worst_horizontal': 0.9986, 'worst_press': 0.9975, 'min_press_N': 3.22, 'required_plate_g': 354}
+Proposed offset 1.75 rho 0.9 g/cm3 845.1 g {'worst_horizontal': 1.0066, 'worst_press': 1.0029, 'min_press_N': 3.236, 'required_plate_g': 346}

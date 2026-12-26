@@ -1,0 +1,59 @@
+{
+  "B05": {
+    "0": {
+      "horizontal": 112.45,
+      "part": "upper_bridge"
+    },
+    "10": {
+      "horizontal": 111.63,
+      "part": "upper_bridge"
+    },
+    "30": {
+      "horizontal": 105.22,
+      "part": "upper_bridge"
+    },
+    "carrier_cm3": 215.77,
+    "mechanism_cm3": 336.34,
+    "pivot_mm": 54,
+    "diameter_mm": 74,
+    "tablet_torque_Nm": 0.2863
+  },
+  "B06": {
+    "0": {
+      "horizontal": 96.45,
+      "part": "upper_bridge"
+    },
+    "10": {
+      "horizontal": 95.87,
+      "part": "upper_bridge"
+    },
+    "30": {
+      "horizontal": 91.36,
+      "part": "upper_bridge"
+    },
+    "carrier_cm3": 176.6,
+    "mechanism_cm3": 292.89,
+    "pivot_mm": 38,
+    "diameter_mm": 79,
+    "tablet_torque_Nm": 0.2066
+  }
+}
+Bayonet insertion at -15° then turn to 0° 142 {}
+Rotate in bearing with retracted pin 361 {}
+Insert plunger then fit transverse keeper 101 {}
+Plunger travel at detents 70 {}
+Twist lock through 60° 242 {}
+Insert keeper through plunger and shell 97 {}
+Cross key and dogs 1 {}
+Carrier vs tilt gear 31 {}
+Keeper vs body 1 {}
+Slider vs rail 81 {}
+Carrier vs drives and base 2359 {}
+Rack vs pinion 401 {}
+Tilt vs pinion 151 {}
+Knobs vs carrier while adjusting 124 {}
+Expected obstruction present: engaged pin 3
+Expected obstruction present: guide stops 2
+Expected obstruction present: lug pullout 19
+Expected obstruction present: no withdrawal when locked
+Unexpected contact pairs 0

@@ -1,0 +1,1 @@
+webgl True tested 17 views, 2 sizes + mobile; no page errors.

@@ -1,0 +1,11 @@
+14L6  /  L=77 mm  /  K=7.50 mm  /  knob and clip=7.30 mm
+shaft insertion through carriage, K and cover   poses=165   collisions=0
+rack travel, knob released   poses=601   collisions=0
+knob travel without safety   poses=78   collisions=0
+locked with safety   poses=26   collisions=0
+14L6 to 05 at h=160 mm, locked, nominal mesh gap 0.348 mm
+14L6 to 06 at h=160 mm, locked, nominal mesh gap 0.299 mm
+14L6 to 13 at h=160 mm, locked, nominal mesh gap 0.160 mm
+14L6 to 15 at h=160 mm, locked, nominal mesh gap 0.310 mm
+14L6 to 16 at h=160 mm, locked, nominal mesh gap 0.220 mm
+14L6 to 17 at h=160 mm, locked, nominal mesh gap 0.350 mm

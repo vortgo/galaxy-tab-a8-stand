@@ -1,0 +1,21 @@
+B10_06G_Red_PLA2
+PLA T2 / 220, 210 C / bed 60 C / P101=0 / P2=0 / Gyroid / brim 5 mm
+g: [0.0, 16.56, 0.0, 0.0]
+time: 1h 24m 30s
+14L6  clear slot >=2.60 mm across 13 printed layers, Z 72.05 to 74.45 mm (toolpaths)
+15  support 0.157 g  last support layer Z 0.800 mm
+25L  support 0.000 g  last support layer Z 0.000 mm
+14L6  support 0.000 g  last support layer Z 0.000 mm
+19  support 0.098 g  last support layer Z 0.800 mm
+
+B10_07G_Upper_PLA1
+PLA T1 / 220, 210 C / bed 60 C / P101=0 / P2=0 / Gyroid / brim 5 mm
+g: [27.48, 0.0, 0.0, 0.0]
+time: 1h 2m 46s
+26  support 0.300 g  last support layer Z 15.800 mm
+
+B10_08G_Lower_PLA1
+PLA T1 / 220, 210 C / bed 60 C / P101=0 / P2=0 / Gyroid / brim 5 mm
+g: [26.16, 0.0, 0.0, 0.0]
+time: 59m 42s
+27  support 0.323 g  last support layer Z 16.600 mm

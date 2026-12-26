@@ -1,0 +1,38 @@
+{
+  "B07": {
+    "covered_mm2": 367.7,
+    "frame_cm3": 106.01,
+    "extent_mm": [
+      255.1,
+      170.2,
+      21.3
+    ],
+    "above_plate": [
+      19.29,
+      4.57,
+      4.71
+    ],
+    "upper_g": 845.1
+  },
+  "B08": {
+    "covered_mm2": 112.6,
+    "frame_cm3": 106.8,
+    "extent_mm": [
+      253.7,
+      168.2,
+      27.45
+    ],
+    "above_plate": [
+      20.29,
+      5.27,
+      11.55
+    ],
+    "upper_g": 844.6
+  },
+  "balance_vs_B07": {
+    "worst_horizontal": 0.9919,
+    "worst_press": 0.997,
+    "min_press_N": 3.236,
+    "required_plate_g": 360
+  }
+}

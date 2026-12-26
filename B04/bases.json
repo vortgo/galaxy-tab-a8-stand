@@ -1,0 +1,41 @@
+{
+  "full": {
+    "width": 152,
+    "depth": 164,
+    "height": 12,
+    "radius": 22,
+    "base_g": 180,
+    "contact_mm2": 23921.442360233097,
+    "area_mm2": 24512.53084433746,
+    "solid_cm3": 292.15739612910664,
+    "center_mm": -5.329070518200751e-15,
+    "effective_fraction": 0.49685988527373354,
+    "collar_cm3": 25.06122726068215
+  },
+  "mini": {
+    "width": 136,
+    "depth": 148,
+    "height": 16,
+    "radius": 18,
+    "base_g": 350,
+    "contact_mm2": 19315.92027688745,
+    "area_mm2": 19849.87601976309,
+    "solid_cm3": 313.1007568050387,
+    "center_mm": -7.105427357601002e-15,
+    "effective_fraction": 0.9014927571442608,
+    "collar_cm3": 19.60547510057855
+  },
+  "open": {
+    "width": 152,
+    "depth": 164,
+    "height": 14,
+    "radius": 22,
+    "base_g": 245,
+    "contact_mm2": 16506.22562090116,
+    "area_mm2": 17242.98666257398,
+    "solid_cm3": 237.73162163583717,
+    "center_mm": 17.091393741780145,
+    "effective_fraction": 0.8311079687326953,
+    "collar_cm3": 22.333351180630352
+  }
+}

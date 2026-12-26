@@ -1,0 +1,22 @@
+{
+  "locked": 6,
+  "sweep": 329,
+  "paths": 14,
+  "overlaps": 0,
+  "moving_overlaps": 0,
+  "path_issues": 0,
+  "angle": {
+    "0": {
+      "lowest_mm": 19.13,
+      "left_reach_mm": 150.87
+    },
+    "15": {
+      "lowest_mm": 36.13,
+      "left_reach_mm": 150.87
+    },
+    "30": {
+      "lowest_mm": 62.24,
+      "left_reach_mm": 150.87
+    }
+  }
+}

@@ -1,0 +1,2 @@
+C1_Heel 8.3x12.4x5.6 mm. Insertion, pin, detents, approximate flex and 18 mm stroke OK. Centred heel on width alone: 1.398 deg, 1.000 mm lateral. Geometry only.
+C2_Heel 8.4x12.5x5.6 mm. Insertion, pin, detents, approximate flex and 18 mm stroke OK. Centred heel on width alone: 0.922 deg, 0.660 mm lateral. Geometry only.
